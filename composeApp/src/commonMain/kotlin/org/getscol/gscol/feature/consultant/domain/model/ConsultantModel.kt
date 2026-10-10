@@ -18,9 +18,8 @@ data class ConsultantModel(
     val isCertified: Boolean,
     val email: String,
     val phone: String,
-    /** Calendly or other scheduling URL for this consultant. */
     val bookingUrl: String,
-    val officeHours: String,
+    val officeHours: OfficeHours,
     val education: String,
     val bio: String,
     val languages: List<String>,

@@ -16,6 +16,7 @@ junit = "4.13.2"
 kotlin = "2.2.20"
 navigationCompose = "2.9.1"
 kotlinxSerializationJson = "1.7.3"
+kotlinxDatetime = "0.7.1"
 koin = "4.1.1"
 ktor = "3.3.2"
 coil3 = "3.3.0"
@@ -41,6 +42,7 @@ androidx-lifecycle-viewmodelCompose = { module = "org.jetbrains.androidx.lifecyc
 androidx-lifecycle-runtimeCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
 navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3" }
 compose-material-icons = { module = "org.jetbrains.compose.material:material-icons-extended" }
 paging-common = { module = "app.cash.paging:paging-common", version.ref = "pagingCommon" }

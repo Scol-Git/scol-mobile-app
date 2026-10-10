@@ -118,7 +118,7 @@ fun ConsultantCard(
                     modifier = Modifier.size(15.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(text = consultant.officeHours, fontSize = 12.sp, color = Color.Gray)
+                Text(text = consultant.officeHours.label, fontSize = 12.sp, color = Color.Gray)
             }
 
             Spacer(modifier = Modifier.height(12.dp))

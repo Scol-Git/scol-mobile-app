@@ -139,3 +139,7 @@ temp/
 /.kotlin/sessions/kotlin-compiler-4356486560419225477.salive
 /composeApp/src/iosMain/kotlin/org/getscol/gscol/di/Module.ios.kt
 /composeApp/src/androidMain/kotlin/org/getscol/gscol/di/Modules.android.kt
+/composeApp/prod/debug/output-metadata.json
+/composeApp/prod/release/output-metadata.json
+/composeApp/prod/release/baselineProfiles/0/scol-prod-release-0.9.2-9002.dm
+/composeApp/prod/release/baselineProfiles/1/scol-prod-release-0.9.2-9002.dm

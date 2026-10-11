@@ -1,5 +1,7 @@
 package org.getscol.gscol.feature.course_details.presentation.course_details
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -33,7 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -67,6 +69,7 @@ import org.getscol.gscol.navigation.Route.Login
 import org.getscol.gscol.theme.appColors
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private val DEFAULT_TAB_TITLES = listOf(
@@ -77,6 +80,17 @@ private val DEFAULT_TAB_TITLES = listOf(
     "Fees & Scholarships",
     "Intake Dates",
 )
+
+private val SECTION_COUNT = DEFAULT_TAB_TITLES.size
+
+private const val TAB_SCROLL_BASE_MS = 280
+private const val TAB_SCROLL_MS_PER_DP = 0.45f
+private const val TAB_SCROLL_MAX_MS = 900
+
+private fun tabScrollDurationMillis(travelDp: Float): Int =
+    (TAB_SCROLL_BASE_MS + travelDp * TAB_SCROLL_MS_PER_DP)
+        .toInt()
+        .coerceAtMost(TAB_SCROLL_MAX_MS)
 
 @Composable
 fun CourseDetailsScreenRoot(
@@ -150,22 +164,52 @@ fun CourseDetailsScreen(
         }
         val details = state.courseDetails ?: return@BaseScreen
         val scrollState = rememberScrollState()
+        val tabsRowScrollState = rememberScrollState()
         val colors = appColors()
         val selectedInfoMeta = remember { mutableStateOf<InfoMetaData?>(null) }
         val metaByKey = remember(details.meta) { details.meta.associateBy { it.infoKey } }
         val tabTitles = remember(details.tabs) {
             details.tabs.map { it.label }.ifEmpty { DEFAULT_TAB_TITLES }
         }
-        val sectionOffsets = remember { mutableStateListOf(0, 0, 0, 0, 0, 0) }
+        /* Each section's top measured in scroll-content pixels. A plain array because it is
+           written during layout on every scroll frame and is only read when a tab is tapped. */
+        val sectionOffsets = remember { IntArray(SECTION_COUNT) }
+        /* Window y of the scroll viewport top, used to convert on-screen positions to content offsets. */
+        val viewportTop = remember { mutableStateOf(0f) }
+        val tabsHeight = remember { mutableStateOf(0) }
+        val tabsPinned = remember { mutableStateOf(false) }
         val tabsEnabled = remember { mutableStateOf(false) }
+        val sectionModifiers = remember {
+            List(SECTION_COUNT) { index ->
+                Modifier.onGloballyPositioned { coords ->
+                    sectionOffsets[index] =
+                        (coords.positionInWindow().y - viewportTop.value + scrollState.value)
+                            .roundToInt()
+                }
+            }
+        }
 
+        val density = LocalDensity.current
         LaunchedEffect(state.selectedTabIndex, tabsEnabled.value) {
             if (!tabsEnabled.value) return@LaunchedEffect
             val index = state.selectedTabIndex
-            if (index in 0..5) {
-                val target = sectionOffsets.getOrNull(index) ?: 0
-                scrollState.animateScrollTo(target.coerceAtLeast(0))
+            if (index in 0 until SECTION_COUNT) {
+                // Land the section just below the pinned tab strip instead of behind it.
+                val target = (sectionOffsets[index] - tabsHeight.value).coerceAtLeast(0)
+                val travelDp = with(density) { abs(target - scrollState.value).toDp().value }
+                scrollState.animateScrollTo(
+                    value = target,
+                    animationSpec = tween(
+                        durationMillis = tabScrollDurationMillis(travelDp),
+                        easing = FastOutSlowInEasing,
+                    ),
+                )
             }
+        }
+
+        val onTabSelected: (Int) -> Unit = { index ->
+            tabsEnabled.value = true
+            onAction(CourseDetailsAction.TabSelected(index))
         }
 
         Column(
@@ -173,190 +217,186 @@ fun CourseDetailsScreen(
                 .fillMaxSize()
                 .background(colors.customSurface),
         ) {
-            Column(
+            Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .verticalScroll(scrollState),
+                    .onGloballyPositioned { viewportTop.value = it.positionInWindow().y },
             ) {
-                BannerImage(imageUrl = details.university.uniCoverImageUrl.orEmpty())
                 Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp)
-                        .offset(y = (-80).dp),
+                        .fillMaxSize()
+                        .verticalScroll(scrollState),
                 ) {
-                CourseOverviewCard(
-                    courseName = details.courseName,
-                    ranking = details.ranking,
-                    universityName = details.university.uniName,
-                    universityLogoUrl = details.university.uniLogoUrl.orEmpty(),
-                    tags = details.tags,
-                    onRankingInfoClick = if (details.ranking?.hasInfo == true) {
-                        {
-                            details.ranking.infoKey?.let { selectedInfoMeta.value = metaByKey[it] }
-                        }
-                    } else null,
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                ScrollableTabs(
-                    tabs = tabTitles,
-                    selectedIndex = state.selectedTabIndex,
-                    onTabSelected = {
-                        tabsEnabled.value = true
-                        onAction(CourseDetailsAction.TabSelected(it))
-                    },
-                    horizontalOutdent = 20.dp,
-                    scrollLeadingPadding = 20.dp,
-                    scrollTrailingPadding = 20.dp,
-                )
-                Spacer(modifier = Modifier.height(24.dp))
-                Column(
-                    modifier = Modifier.onGloballyPositioned { coords ->
-                        val y = coords.positionInParent().y.roundToInt()
-                        sectionOffsets[0] = y
-                    }
-                ) {
-                    AboutUsSection(aboutUs = details.aboutUs)
-                }
-                Spacer(modifier = Modifier.height(24.dp))
-                Column(
-                    modifier = Modifier.onGloballyPositioned { coords ->
-                        val y = coords.positionInParent().y.roundToInt()
-                        sectionOffsets[1] = y
-                    }
-                ) {
-                    CampusLifeSection(
-                        items = details.campusLife?.videoUrls.orEmpty().mapIndexed { index, url ->
-                            CampusLifeItem(
-                                title = "Video ${index + 1}",
-                                thumbnailUrl = null,
-                                duration = null,
-                                count = null,
-                                isVideo = true,
-                                videoUrl = url,
-                            )
-                        },
-                        onItemClick = onCampusLifeItemClick,
-                    )
-                }
-                Spacer(modifier = Modifier.height(24.dp))
-                Column(
-                    modifier = Modifier.onGloballyPositioned { coords ->
-                        val y = coords.positionInParent().y.roundToInt()
-                        sectionOffsets[2] = y
-                    }
-                ) {
-                    LocationSection(
-                        location = details.location,
-                        onOpenMapsUrl = onOpenMapsUrl,
-                    )
-                }
-                Spacer(modifier = Modifier.height(24.dp))
-                Column(
-                    modifier = Modifier.onGloballyPositioned { coords ->
-                        val y = coords.positionInParent().y.roundToInt()
-                        sectionOffsets[3] = y
-                    }
-                ) {
-                    SectionHeader(
-                        title = "Academic Requirements",
-                        showInfoIcon = details.academicRequirements?.infoKey
-                            ?.let { metaByKey[it]?.information?.isNotEmpty() == true } == true,
-                        onInfoClick = {
-                            details.academicRequirements?.infoKey?.let {
-                                selectedInfoMeta.value = metaByKey[it]
+                    BannerImage(imageUrl = details.university.uniCoverImageUrl.orEmpty())
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp)
+                            .offset(y = (-80).dp),
+                    ) {
+                    CourseOverviewCard(
+                        courseName = details.courseName,
+                        ranking = details.ranking,
+                        universityName = details.university.uniName,
+                        universityLogoUrl = details.university.uniLogoUrl.orEmpty(),
+                        tags = details.tags,
+                        onRankingInfoClick = if (details.ranking?.hasInfo == true) {
+                            {
+                                details.ranking.infoKey?.let { selectedInfoMeta.value = metaByKey[it] }
                             }
-                        },
+                        } else null,
                     )
-                    details.academicRequirements?.requirements?.degreeRequirements.orEmpty()
-                        .forEach { req ->
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Box(
+                        modifier = Modifier.onGloballyPositioned { coords ->
+                            tabsHeight.value = coords.size.height
+                            tabsPinned.value = coords.positionInWindow().y <= viewportTop.value
+                        },
+                    ) {
+                        ScrollableTabs(
+                            tabs = tabTitles,
+                            selectedIndex = state.selectedTabIndex,
+                            onTabSelected = onTabSelected,
+                            horizontalOutdent = 20.dp,
+                            scrollLeadingPadding = 20.dp,
+                            scrollTrailingPadding = 20.dp,
+                            scrollState = tabsRowScrollState,
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Column(modifier = sectionModifiers[0]) {
+                        AboutUsSection(aboutUs = details.aboutUs)
+                    }
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Column(modifier = sectionModifiers[1]) {
+                        CampusLifeSection(
+                            items = details.campusLife?.videoUrls.orEmpty().mapIndexed { index, url ->
+                                CampusLifeItem(
+                                    title = "Video ${index + 1}",
+                                    thumbnailUrl = null,
+                                    duration = null,
+                                    count = null,
+                                    isVideo = true,
+                                    videoUrl = url,
+                                )
+                            },
+                            onItemClick = onCampusLifeItemClick,
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Column(modifier = sectionModifiers[2]) {
+                        LocationSection(
+                            location = details.location,
+                            onOpenMapsUrl = onOpenMapsUrl,
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Column(modifier = sectionModifiers[3]) {
+                        SectionHeader(
+                            title = "Academic Requirements",
+                            showInfoIcon = details.academicRequirements?.infoKey
+                                ?.let { metaByKey[it]?.information?.isNotEmpty() == true } == true,
+                            onInfoClick = {
+                                details.academicRequirements?.infoKey?.let {
+                                    selectedInfoMeta.value = metaByKey[it]
+                                }
+                            },
+                        )
+                        details.academicRequirements?.requirements?.degreeRequirements.orEmpty()
+                            .forEach { req ->
+                                KeyValueRow(
+                                    label = req.degreeName.orEmpty().plus(" (" + req.label + ")"),
+                                    value = req.minValue.orEmpty(),
+                                )
+                            }
+                        details.academicRequirements?.requirements?.englishRequirements.orEmpty()
+                            .forEach { req ->
+                                KeyValueRow(
+                                    label = req.testName.orEmpty(),
+                                    value = listOfNotNull(
+                                        req.minOverallValue,
+                                        req.minSectionValue,
+                                    ).joinToString(" / "),
+                                )
+                            }
+                    }
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Column(modifier = sectionModifiers[4]) {
+                        SectionHeader(
+                            title = "Fees & Scholarships",
+                            showInfoIcon = details.feesAndScholarships?.infoKey
+                                ?.let { metaByKey[it]?.information?.isNotEmpty() == true } == true,
+                            onInfoClick = {
+                                details.feesAndScholarships?.infoKey?.let {
+                                    selectedInfoMeta.value = metaByKey[it]
+                                }
+                            },
+                        )
+                        details.feesAndScholarships?.items?.tuitionFees?.let { tf ->
+                            val amount = tf.amount.orEmpty()
+                            val currencyCode = tf.currency.orEmpty()
+                            val currencyLabel =
+                                currencyCode.ifBlank { null }?.let { iso4217CurrencySymbol(it) }
+                            val frequency = tf.frequency.orEmpty()
                             KeyValueRow(
-                                label = req.degreeName.orEmpty().plus(" (" + req.label + ")"),
-                                value = req.minValue.orEmpty(),
-                            )
-                        }
-                    details.academicRequirements?.requirements?.englishRequirements.orEmpty()
-                        .forEach { req ->
-                            KeyValueRow(
-                                label = req.testName.orEmpty(),
+                                label = "Tuition Fees",
                                 value = listOfNotNull(
-                                    req.minOverallValue,
-                                    req.minSectionValue,
+                                    listOfNotNull(
+                                        currencyLabel,
+                                        amount.ifBlank { null }).joinToString(" ").ifBlank { null },
+                                    frequency.ifBlank { null },
                                 ).joinToString(" / "),
                             )
                         }
-                }
-                Spacer(modifier = Modifier.height(24.dp))
-                Column(
-                    modifier = Modifier.onGloballyPositioned { coords ->
-                        val y = coords.positionInParent().y.roundToInt()
-                        sectionOffsets[4] = y
+                        details.feesAndScholarships?.items?.initialDeposit?.let { dep ->
+                            KeyValueRow(label = "Initial Deposit", value = dep)
+                        }
+                        details.feesAndScholarships?.items?.applicationFee?.let { fee ->
+                            KeyValueRow(label = "Application Fee", value = fee)
+                        }
+                        if (details.feesAndScholarships?.items.hasScholarshipInfo()) {
+                            KeyValueRow(
+                                label = "Scholarships",
+                                value = "Available",
+                                valueColor = colors.customPrimary,
+                            )
+                        }
                     }
-                ) {
-                    SectionHeader(
-                        title = "Fees & Scholarships",
-                        showInfoIcon = details.feesAndScholarships?.infoKey
-                            ?.let { metaByKey[it]?.information?.isNotEmpty() == true } == true,
-                        onInfoClick = {
-                            details.feesAndScholarships?.infoKey?.let {
-                                selectedInfoMeta.value = metaByKey[it]
-                            }
-                        },
-                    )
-                    details.feesAndScholarships?.items?.tuitionFees?.let { tf ->
-                        val amount = tf.amount.orEmpty()
-                        val currencyCode = tf.currency.orEmpty()
-                        val currencyLabel =
-                            currencyCode.ifBlank { null }?.let { iso4217CurrencySymbol(it) }
-                        val frequency = tf.frequency.orEmpty()
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Column(modifier = sectionModifiers[5]) {
+                        SectionHeader(
+                            title = "Intake Dates",
+                            showInfoIcon = details.intakeDates?.infoKey
+                                ?.let { metaByKey[it]?.information?.isNotEmpty() == true } == true,
+                            onInfoClick = {
+                                details.intakeDates?.infoKey?.let {
+                                    selectedInfoMeta.value = metaByKey[it]
+                                }
+                            },
+                        )
                         KeyValueRow(
-                            label = "Tuition Fees",
-                            value = listOfNotNull(
-                                listOfNotNull(
-                                    currencyLabel,
-                                    amount.ifBlank { null }).joinToString(" ").ifBlank { null },
-                                frequency.ifBlank { null },
-                            ).joinToString(" / "),
+                            "Intakes",
+                            details.intakeDates?.intakes.orEmpty().joinToString(", ")
                         )
                     }
-                    details.feesAndScholarships?.items?.initialDeposit?.let { dep ->
-                        KeyValueRow(label = "Initial Deposit", value = dep)
-                    }
-                    details.feesAndScholarships?.items?.applicationFee?.let { fee ->
-                        KeyValueRow(label = "Application Fee", value = fee)
-                    }
-                    if (details.feesAndScholarships?.items.hasScholarshipInfo()) {
-                        KeyValueRow(
-                            label = "Scholarships",
-                            value = "Available",
-                            valueColor = colors.customPrimary,
-                        )
+                    Spacer(modifier = Modifier.height(32.dp))
                     }
                 }
-                Spacer(modifier = Modifier.height(24.dp))
-                Column(
-                    modifier = Modifier.onGloballyPositioned { coords ->
-                        val y = coords.positionInParent().y.roundToInt()
-                        sectionOffsets[5] = y
-                    }
-                ) {
-                    SectionHeader(
-                        title = "Intake Dates",
-                        showInfoIcon = details.intakeDates?.infoKey
-                            ?.let { metaByKey[it]?.information?.isNotEmpty() == true } == true,
-                        onInfoClick = {
-                            details.intakeDates?.infoKey?.let {
-                                selectedInfoMeta.value = metaByKey[it]
-                            }
-                        },
+                if (tabsPinned.value) {
+                    ScrollableTabs(
+                        tabs = tabTitles,
+                        selectedIndex = state.selectedTabIndex,
+                        onTabSelected = onTabSelected,
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .background(colors.customSurface)
+                            .padding(horizontal = 20.dp),
+                        horizontalOutdent = 20.dp,
+                        scrollLeadingPadding = 20.dp,
+                        scrollTrailingPadding = 20.dp,
+                        scrollState = tabsRowScrollState,
                     )
-                    KeyValueRow(
-                        "Intakes",
-                        details.intakeDates?.intakes.orEmpty().joinToString(", ")
-                    )
-                }
-                Spacer(modifier = Modifier.height(32.dp))
                 }
             }
             PrimaryButton(

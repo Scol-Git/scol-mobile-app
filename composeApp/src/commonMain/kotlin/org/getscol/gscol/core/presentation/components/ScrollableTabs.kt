@@ -1,13 +1,12 @@
 package org.getscol.gscol.core.presentation.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
@@ -36,19 +35,24 @@ fun ScrollableTabs(
     scrollLeadingPadding: Dp = 0.dp,
     /** Extra scrollable space after the last tab. */
     scrollTrailingPadding: Dp = 0.dp,
+    /** Hoist to keep two instances (e.g. an inline and a pinned strip) scrolled in sync. */
+    scrollState: ScrollState = rememberScrollState(),
 ) {
     val colors = appColors()
-    val scrollState = rememberScrollState()
     HorizontalPaddingBleed(outdent = horizontalOutdent, modifier = modifier) {
         Row(
             modifier = Modifier
                 .horizontalScroll(scrollState)
-                .padding(vertical = 8.dp),
+                /* Content padding: inside the scroll node, so it is not affected by
+                   the arrangement spacing and the first tab starts exactly at the inset. */
+                .padding(
+                    start = scrollLeadingPadding,
+                    top = 8.dp,
+                    end = scrollTrailingPadding,
+                    bottom = 8.dp,
+                ),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (scrollLeadingPadding > 0.dp) {
-                Spacer(modifier = Modifier.width(scrollLeadingPadding))
-            }
             tabs.forEachIndexed { index, title ->
                 val selected = index == selectedIndex
                 Surface(
@@ -68,9 +72,6 @@ fun ScrollableTabs(
                         color = if (selected) Color.White else colors.customPrimaryText,
                     )
                 }
-            }
-            if (scrollTrailingPadding > 0.dp) {
-                Spacer(modifier = Modifier.width(scrollTrailingPadding))
             }
         }
     }

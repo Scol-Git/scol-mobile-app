@@ -28,6 +28,7 @@ import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.navigation.ScolNavHost
 import org.getscol.gscol.navigation.TopLevelDestination
 import org.getscol.gscol.navigation.rememberNavigator
+import org.getscol.scol_chuker.ui.overlay.CmpChuckerOverlay
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
@@ -99,5 +100,7 @@ fun ScolApp(
             exit = slideOutVertically() + fadeOut()
         ) { NoInternetScreen() }
     }
+
+    CmpChuckerOverlay()
 
 }

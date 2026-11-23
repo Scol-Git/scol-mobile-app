@@ -120,6 +120,8 @@ kotlin {
             //paging 3 support with cash app
             implementation(libs.paging.common)
             implementation(libs.paging.compose.common)
+
+            implementation(libs.shared)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

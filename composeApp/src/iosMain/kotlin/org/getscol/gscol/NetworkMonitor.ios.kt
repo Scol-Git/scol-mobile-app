@@ -13,6 +13,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * iOS network monitor.
@@ -59,7 +60,7 @@ object NetworkMonitor {
 
     private suspend fun isInternetAvailable(httpClient: HttpClient): Boolean {
         return try {
-            withTimeout(CHECK_TIMEOUT_MS) {
+            withTimeout(CHECK_TIMEOUT_MS.milliseconds) {
                 val response = httpClient.get(PING_URL)
                 response.status.value in 200..299
             }

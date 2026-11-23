@@ -26,6 +26,7 @@ import org.getscol.gscol.feature.auth.data.AuthTokenProvider
 import org.getscol.gscol.getPlatform
 import org.getscol.gscol.navigation.LogoutEventManager
 import org.getscol.gscol.navigation.NavigationAction
+import org.getscol.scol_chuker.plugin.InspectorPlugin
 
 object HttpClientFactory {
 
@@ -40,6 +41,7 @@ object HttpClientFactory {
         installTimeout()
         installLogging()
         installAuth(tokenProvider)
+        install(InspectorPlugin)
 
         defaultRequest {
             url(baseUrl)

@@ -8,24 +8,25 @@ androidx-activity = "1.11.0"
 androidx-appcompat = "1.7.1"
 androidx-core = "1.17.0"
 androidx-espresso = "3.7.0"
-androidx-lifecycle = "2.9.5"
+androidx-lifecycle = "2.11.0-beta01"
 androidx-testExt = "1.3.0"
 coilCompose = "3.0.4"
-composeMultiplatform = "1.9.1"
+composeMultiplatform = "1.11.0"
 junit = "4.13.2"
-kotlin = "2.2.20"
-navigationCompose = "2.9.1"
+kotlin = "2.3.20"
+navigationCompose = "2.9.2"
 kotlinxSerializationJson = "1.7.3"
 kotlinxDatetime = "0.7.1"
 koin = "4.1.1"
-ktor = "3.3.2"
+ktor = "3.5.0"
 coil3 = "3.3.0"
 pagingCommon = "3.3.0-alpha02-0.5.1"
 pagingComposeCommon = "3.3.0-alpha02-0.5.1"
 pagingRuntime = "3.3.0-alpha02-0.5.1"
+shared = "1.0.5"
 timber = "5.0.1"
 datastore = "1.2.0"
-uiBackhandler = "1.9.3"
+uiBackhandler = "1.11.0"
 
 [libraries]
 accompanist-placeholder-material = { module = "com.google.accompanist:accompanist-placeholder-material", version.ref = "accompanistPlaceholderMaterial" }
@@ -48,6 +49,7 @@ compose-material-icons = { module = "org.jetbrains.compose.material:material-ico
 paging-common = { module = "app.cash.paging:paging-common", version.ref = "pagingCommon" }
 paging-compose-common = { module = "app.cash.paging:paging-compose-common", version.ref = "pagingComposeCommon" }
 paging-runtime = { module = "app.cash.paging:paging-runtime", version.ref = "pagingRuntime" }
+shared = { module = "org.getscol:shared", version.ref = "shared" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 
 datastore = { module = "androidx.datastore:datastore", version.ref = "datastore" }

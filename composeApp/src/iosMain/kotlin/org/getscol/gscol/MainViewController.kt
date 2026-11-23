@@ -11,6 +11,7 @@ import org.getscol.gscol.core.di.initKoin
 import org.getscol.gscol.navigation.LogoutEventManager
 import org.getscol.gscol.navigation.NavigationAction
 import org.getscol.gscol.theme.ScolTheme
+import org.getscol.scol_chuker.CmpChucker
 
 fun MainViewController() = ComposeUIViewController {
 
@@ -34,4 +35,6 @@ fun MainViewController() = ComposeUIViewController {
             onLogoutHandler = { logoutEvent.value = null }
         )
     }
+
+    CmpChucker.init()
 }

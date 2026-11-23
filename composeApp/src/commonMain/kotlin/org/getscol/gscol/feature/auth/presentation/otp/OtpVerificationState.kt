@@ -1,7 +1,7 @@
 package org.getscol.gscol.feature.auth.presentation.otp
 
 data class OtpVerificationState(
-    var otp: String = "",
+    val otp: String = "",
     val isLoading: Boolean = false,
     val isVerifying: Boolean = false,
     val isResending: Boolean = false,

@@ -31,16 +31,25 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -65,7 +74,11 @@ fun OtpVerificationScreenRoot(
             navigator.navigateTo(Route.AcademicForm, true)
         }
     }
-    state.otp = otpNumber.orEmpty()
+    LaunchedEffect(otpNumber) {
+        if (!otpNumber.isNullOrBlank() && state.otp.isEmpty()) {
+            viewModel.onAction(OtpVerificationAction.OnOtpChange(otpNumber))
+        }
+    }
 
     OtpVerificationScreen(
         state = state,
@@ -146,9 +159,7 @@ fun OtpVerificationScreen(
                 otpLength = 6,
                 value = state.otp,
                 onValueChange = { newValue ->
-                    if (newValue.length <= 6 && newValue.all { it.isDigit() }) {
-                        onAction(OtpVerificationAction.OnOtpChange(newValue))
-                    }
+                    onAction(OtpVerificationAction.OnOtpChange(newValue))
                 },
                 enabled = !state.isTokenExpired && !state.isVerifying
             )
@@ -256,46 +267,73 @@ fun OtpInputField(
     onValueChange: (String) -> Unit,
     enabled: Boolean = true
 ) {
-    BasicTextField(
-        value = value,
-        onValueChange = onValueChange,
-        enabled = enabled,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        decorationBox = {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                repeat(otpLength) { index ->
-                    val char = value.getOrNull(index)?.toString() ?: ""
-                    val isFocused = value.length == index
+    val focusRequester = remember { FocusRequester() }
 
-                    Box(
-                        modifier = Modifier
-                            .padding(4.dp)
-                            .weight(1f)
-                            .aspectRatio(1f)
-                            .background(
-                                color = if (enabled) Color(0xFFF5F5F5) else Color(0xFFE0E0E0),
-                                shape = RoundedCornerShape(12.dp)
+    var fieldValue by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
+    if (fieldValue.text != value) {
+        fieldValue = TextFieldValue(value, TextRange(value.length))
+    }
+
+    BasicTextField(
+        value = fieldValue,
+        onValueChange = { newValue ->
+            val digits = newValue.text.filter { it.isDigit() }.take(otpLength)
+            fieldValue = TextFieldValue(digits, TextRange(digits.length))
+            if (digits != value) {
+                onValueChange(digits)
+            }
+        },
+        enabled = enabled,
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        textStyle = TextStyle(color = Color.Transparent),
+        cursorBrush = SolidColor(Color.Transparent),
+        modifier = Modifier
+            .fillMaxWidth()
+            .focusRequester(focusRequester),
+        decorationBox = { innerTextField ->
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = enabled) { focusRequester.requestFocus() },
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    repeat(otpLength) { index ->
+                        val char = value.getOrNull(index)?.toString() ?: ""
+                        val isFocused = value.length == index
+
+                        Box(
+                            modifier = Modifier
+                                .padding(4.dp)
+                                .weight(1f)
+                                .aspectRatio(1f)
+                                .background(
+                                    color = if (enabled) Color(0xFFF5F5F5) else Color(0xFFE0E0E0),
+                                    shape = RoundedCornerShape(12.dp)
+                                )
+                                .border(
+                                    width = if (isFocused) 2.dp else 0.dp,
+                                    color = if (isFocused) Color(0xFF8B3838) else Color.Transparent,
+                                    shape = RoundedCornerShape(12.dp)
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = char,
+                                style = TextStyle(
+                                    fontSize = 24.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (enabled) Color.Black else Color.Gray
+                                )
                             )
-                            .border(
-                                width = if (isFocused) 2.dp else 0.dp,
-                                color = if (isFocused) Color(0xFF8B3838) else Color.Transparent,
-                                shape = RoundedCornerShape(12.dp)
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = char,
-                            style = TextStyle(
-                                fontSize = 24.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (enabled) Color.Black else Color.Gray
-                            )
-                        )
+                        }
                     }
                 }
+                innerTextField()
             }
         }
     )

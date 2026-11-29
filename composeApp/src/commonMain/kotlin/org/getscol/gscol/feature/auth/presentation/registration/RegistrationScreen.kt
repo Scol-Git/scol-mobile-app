@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import org.getscol.gscol.core.components.AppTextField
 import org.getscol.gscol.feature.auth.presentation.registration.components.RegistrationUiEffect
 import org.getscol.gscol.feature.auth.presentation.registration.components.TermsAndPrivacyCheckBox
+import org.getscol.gscol.feature.legal.LegalUrls
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
 import org.jetbrains.compose.resources.stringResource
@@ -61,7 +62,9 @@ import scol.composeapp.generated.resources.enter_name_text
 import scol.composeapp.generated.resources.enter_pass
 import scol.composeapp.generated.resources.enter_phone_text
 import scol.composeapp.generated.resources.login_text
+import scol.composeapp.generated.resources.privacy_policy
 import scol.composeapp.generated.resources.register_today
+import scol.composeapp.generated.resources.terms_of_service
 import scol.composeapp.generated.resources.signup_text
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -95,6 +98,8 @@ fun RegistrationScreen(
     navigator: Navigator
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    val termsOfServiceTitle = stringResource(Res.string.terms_of_service)
+    val privacyPolicyTitle = stringResource(Res.string.privacy_policy)
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -240,8 +245,22 @@ fun RegistrationScreen(
                     onCheckedChange = {
                         onAction(RegistrationAction.OnTermsAcceptedChange(it))
                     },
-                    onTermsClick = { navigator.navigateToRoute(Route.LegalDocument(isTermsAndConditions = true)) },
-                    onPrivacyClick = { navigator.navigateToRoute(Route.LegalDocument()) },
+                    onTermsClick = {
+                        navigator.navigateToRoute(
+                            Route.WebViewRoute(
+                                title = termsOfServiceTitle,
+                                url = LegalUrls.TERMS_OF_SERVICE,
+                            )
+                        )
+                    },
+                    onPrivacyClick = {
+                        navigator.navigateToRoute(
+                            Route.WebViewRoute(
+                                title = privacyPolicyTitle,
+                                url = LegalUrls.PRIVACY_POLICY,
+                            )
+                        )
+                    },
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))

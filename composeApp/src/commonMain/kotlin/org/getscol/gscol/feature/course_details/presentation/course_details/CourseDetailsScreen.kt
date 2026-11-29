@@ -20,7 +20,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -151,17 +150,7 @@ fun CourseDetailsScreen(
         onBackPress = onBack,
         showLoader = state.isLoading,
     ) { paddingValues ->
-        if (state.isLoading && state.courseDetails == null) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
-                contentAlignment = Alignment.Center,
-            ) {
-                CircularProgressIndicator()
-            }
-            return@BaseScreen
-        }
+        // The initial load is covered by BaseScreen's loader; nothing renders until data arrives.
         val details = state.courseDetails ?: return@BaseScreen
         val scrollState = rememberScrollState()
         val tabsRowScrollState = rememberScrollState()

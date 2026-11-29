@@ -1,15 +1,14 @@
 package org.getscol.gscol.feature.compare.presentation
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.getscol.gscol.bottombar.ScolBottomBarDefaults
 import org.getscol.gscol.core.presentation.BaseScreen
 import org.getscol.gscol.core.presentation.components.ScolPullToRefreshBox
+import org.getscol.gscol.core.presentation.course.CourseListShimmer
 import org.getscol.gscol.core.presentation.course.FullScreenError
 import org.getscol.gscol.feature.compare.presentation.components.WishlistEmptyState
 import org.getscol.gscol.navigation.Navigator
@@ -23,20 +22,22 @@ fun FavouriteScreenRoot(navigator: Navigator) {
     val compareState = uiState
     val wishlistOverlayBusy =
         compareState is CompareUiState.Content && compareState.isWishlistMutating
-    val initialOrMutationLoader =
-        uiState is CompareUiState.Loading || wishlistOverlayBusy
+    // The first load is covered by the course-card shimmer, so only a wishlist
+    // mutation needs the blocking overlay.
+    val initialOrMutationLoader = wishlistOverlayBusy
 
     BaseScreen(
         title = "Wishlist",
         onBackPress = navigator::navigateBack,
         showLoader = initialOrMutationLoader
     ) { paddingValues ->
-        val listBottomPadding = paddingValues.calculateBottomPadding() + 80.dp
+        val listBottomPadding =
+            paddingValues.calculateBottomPadding() + ScolBottomBarDefaults.ContentOverlap
         val listContentPadding = PaddingValues(bottom = listBottomPadding)
 
         when (val state = uiState) {
             is CompareUiState.Loading -> {
-                Box(modifier = Modifier.fillMaxSize())
+                CourseListShimmer(contentPadding = listContentPadding)
             }
 
             is CompareUiState.Error -> {

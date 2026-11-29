@@ -2,6 +2,8 @@ package org.getscol.gscol.feature.home.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,6 +47,7 @@ fun InfoChip(
         shape = RoundedCornerShape(20.dp),
         color = effectiveBackgroundColor,
         modifier = modifier
+            .fillMaxHeight()
             .drawBehind {
                 val strokeWidth = 2.dp.toPx()
                 val brush =
@@ -70,7 +73,9 @@ fun InfoChip(
 
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+            modifier = Modifier.fillMaxWidth()
+                .fillMaxHeight()
+                .padding(horizontal = 8.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {

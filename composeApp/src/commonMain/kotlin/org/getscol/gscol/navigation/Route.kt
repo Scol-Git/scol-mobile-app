@@ -65,9 +65,6 @@ sealed interface Route {
     data class WebViewRoute(val title: String, val url: String) : Route
 
     @Serializable
-    data class LegalDocument(val isTermsAndConditions: Boolean = false) : Route
-
-    @Serializable
     object Splash : Route
 
     @Serializable

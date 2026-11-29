@@ -77,29 +77,37 @@ private val Iso4217CurrencySymbols = mapOf(
     "TRY" to "₺",
 )
 
+private const val DEFAULT_CURRENCY_SYMBOL = "$"
+
 fun String?.toDollar(): String = this.toAbbreviatedTuitionAmount()
 
-fun String?.toAbbreviatedTuitionAmount(): String {
+/**
+ * Abbreviated amount (e.g. "16.6K") prefixed with the display symbol for [currencyCode].
+ * A blank or unknown code falls back to [DEFAULT_CURRENCY_SYMBOL].
+ */
+fun String?.toCurrencyAmount(currencyCode: String): String {
+    val symbol = iso4217CurrencySymbol(currencyCode).ifEmpty { DEFAULT_CURRENCY_SYMBOL }
+    return this.toAbbreviatedTuitionAmount(symbol)
+}
+
+fun String?.toAbbreviatedTuitionAmount(currencySymbol: String = DEFAULT_CURRENCY_SYMBOL): String {
     if (this == null) return "N/A"
 
     val amount = this.toDoubleOrNull() ?: return "N/A"
 
     return when {
-        abs(amount) >= 1_000_000_000 -> "$${formatValue(amount / 1_000_000_000)}B"
-        abs(amount) >= 1_000_000 -> "$${formatValue(amount / 1_000_000)}M"
-        abs(amount) >= 1_000 -> "$${formatValue(amount / 1_000)}K"
-        else -> "$${formatValue(amount)}"
+        abs(amount) >= 1_000_000_000 -> "$currencySymbol${formatValue(amount / 1_000_000_000)}B"
+        abs(amount) >= 1_000_000 -> "$currencySymbol${formatValue(amount / 1_000_000)}M"
+        abs(amount) >= 1_000 -> "$currencySymbol${formatValue(amount / 1_000)}K"
+        else -> "$currencySymbol${formatValue(amount)}"
     }
 }
 
 private fun formatValue(value: Double) = (round(value * 10) / 10).toString().removeSuffix(".0")
 
 /** Abbreviated tuition (÷1000, one decimal) with the correct currency symbol for [currencyCode]. */
-fun formatTuitionFeeAbbreviated(amount: Int, currencyCode: String): String {
-    val symbol = iso4217CurrencySymbol(currencyCode)
-    val body = amount.toString().toAbbreviatedTuitionAmount()
-    return if (symbol.isEmpty()) body else symbol + body
-}
+fun formatTuitionFeeAbbreviated(amount: Int, currencyCode: String): String =
+    amount.toString().toCurrencyAmount(currencyCode)
 
 fun String.toShortDate(): String {
     val parts = this.trim().split(" ")

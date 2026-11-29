@@ -9,4 +9,5 @@ expect fun PlatformWebView(
     modifier: Modifier,
     htmlContent: String? = null,
     onUrlChanged: (String) -> Unit = {},
+    onLoadingChanged: (Boolean) -> Unit = {},
 )

@@ -25,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -34,6 +33,11 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import org.getscol.gscol.navigation.TopLevelDestination
 import org.getscol.gscol.theme.appColors
+
+object ScolBottomBarDefaults {
+    /** Room a scrollable screen must leave at its bottom so the floating bar never covers the last item. */
+    val ContentOverlap = 80.dp
+}
 
 @Composable
 fun ScolBottomBar(
@@ -73,7 +77,6 @@ fun ScolBottomBar(
             modifier = Modifier
                 .matchParentSize()
                 .background(backgroundColor)
-                .blur(radius = 15.dp)
                 .drawBehind {
                     // Add subtle top border
                     drawLine(
@@ -83,7 +86,6 @@ fun ScolBottomBar(
                         strokeWidth = 2f
                     )
                 }
-                .windowInsetsPadding(WindowInsets.navigationBars)
         )
 
         Row(

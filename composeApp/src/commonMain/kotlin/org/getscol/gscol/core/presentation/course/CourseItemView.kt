@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import app.cash.paging.compose.LazyPagingItems
+import org.getscol.gscol.bottombar.ScolBottomBarDefaults
 import org.getscol.gscol.core.helper.toShortDate
 import org.getscol.gscol.feature.home.domain.model.Course
 import org.getscol.gscol.feature.home.presentation.HomeAction
@@ -43,7 +44,9 @@ fun CourseItemView(
     isIneligibleScreen: Boolean = false
 ) {
     val contentPadding = remember(values, isUsedForTopLevelScreen) {
-        if (isUsedForTopLevelScreen) PaddingValues(bottom = values.calculateBottomPadding() + 80.dp)
+        if (isUsedForTopLevelScreen) PaddingValues(
+            bottom = values.calculateBottomPadding() + ScolBottomBarDefaults.ContentOverlap
+        )
         else DEFAULT_PADDING
     }
 

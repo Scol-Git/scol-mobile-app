@@ -3,7 +3,6 @@ package org.getscol.gscol.navigation
 import ApplicationFormScreenRoute
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.toRoute
@@ -41,7 +40,6 @@ import org.koin.compose.viewmodel.koinViewModel
 fun ScolNavHost(
     navController: NavHostController,
     navigator: Navigator,
-    modifier: Modifier = Modifier
 ) {
     NavHost(
         navController = navController,

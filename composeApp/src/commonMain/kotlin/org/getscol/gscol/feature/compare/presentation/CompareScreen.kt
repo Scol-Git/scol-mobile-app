@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
+import org.getscol.gscol.bottombar.ScolBottomBarDefaults
 import org.getscol.gscol.core.presentation.BaseScreen
 import org.getscol.gscol.core.presentation.components.ScolPullToRefreshBox
 import org.getscol.gscol.core.presentation.course.CourseListShimmer
@@ -30,7 +31,8 @@ fun FavouriteScreenRoot(navigator: Navigator) {
         onBackPress = navigator::navigateBack,
         showLoader = initialOrMutationLoader
     ) { paddingValues ->
-        val listBottomPadding = paddingValues.calculateBottomPadding() + 80.dp
+        val listBottomPadding =
+            paddingValues.calculateBottomPadding() + ScolBottomBarDefaults.ContentOverlap
         val listContentPadding = PaddingValues(bottom = listBottomPadding)
 
         when (val state = uiState) {

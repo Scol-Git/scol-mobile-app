@@ -29,7 +29,6 @@ import org.getscol.gscol.feature.course_details.domain.model.CourseDetails
 import org.getscol.gscol.feature.course_details.presentation.course_details.CourseDetailsScreenRoot
 import org.getscol.gscol.feature.home.presentation.HomeScreenRoot
 import org.getscol.gscol.feature.home.presentation.InEligibleScreenRoute
-import org.getscol.gscol.feature.legal.presentation.LegalDocumentScreenRoot
 import org.getscol.gscol.feature.profile.presentation.ProfileScreenRoute
 import org.getscol.gscol.feature.profile.presentation.edit_profile.EditProfileScreenRoute
 import org.getscol.gscol.feature.search.domain.model.AdvancedSearchParams
@@ -131,11 +130,6 @@ fun ScolNavHost(
         composableNoAnimation<Route.WebViewRoute> { backStackEntry ->
             val args = backStackEntry.toRoute<Route.WebViewRoute>()
             InAppWebViewScreenRoot(title = args.title, url = args.url, navigator = navigator)
-        }
-
-        composableNoAnimation<Route.LegalDocument> { backStackEntry ->
-            val args = backStackEntry.toRoute<Route.LegalDocument>()
-            LegalDocumentScreenRoot(isTermsAndConditions = args.isTermsAndConditions, navigator = navigator)
         }
 
         composableNoAnimation<Route.InEligibleScreen> {

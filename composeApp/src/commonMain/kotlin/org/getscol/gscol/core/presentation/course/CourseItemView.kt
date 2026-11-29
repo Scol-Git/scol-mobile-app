@@ -49,7 +49,7 @@ fun CourseItemView(
 
     when (val refreshState = courses.loadState.refresh) {
         is LoadState.Loading -> {
-            FullScreenLoader()
+            CourseListShimmer(contentPadding = contentPadding)
         }
 
         is LoadState.Error -> {

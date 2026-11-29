@@ -38,7 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
+import org.getscol.gscol.core.presentation.components.ShimmerAsyncImage
 import org.getscol.gscol.feature.home.presentation.HomeAction
 import org.getscol.gscol.theme.appColors
 import scol.composeapp.generated.resources.Res
@@ -104,17 +104,13 @@ fun CourseInfoCard(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(
+                ShimmerAsyncImage(
+                    model = universityLogo,
+                    contentDescription = "University Logo",
                     modifier = Modifier.size(48.dp)
-                        .background(colors.customBackground)
-                        .clip(CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    AsyncImage(
-                        model = universityLogo,
-                        contentDescription = "University Logo"
-                    )
-                }
+                        .clip(CircleShape)
+                        .background(colors.customBackground),
+                )
                 Column {
                     Text(
                         text = courseName,
@@ -142,17 +138,13 @@ fun CourseInfoCard(
             Box(
                 modifier = Modifier.fillMaxWidth().height(200.dp)
             ) {
-                Box(
+                ShimmerAsyncImage(
+                    model = backgroundImage,
+                    contentDescription = "Course Image",
                     modifier = Modifier.fillMaxSize()
-                        .background(colors.customBackground)
-                ) {
-                    AsyncImage(
-                        model = backgroundImage,
-                        contentDescription = "Course Image",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.FillBounds,
-                    )
-                }
+                        .background(colors.customBackground),
+                    contentScale = ContentScale.FillBounds,
+                )
 
                 IconButton(
                     onClick = onWishlistClick,

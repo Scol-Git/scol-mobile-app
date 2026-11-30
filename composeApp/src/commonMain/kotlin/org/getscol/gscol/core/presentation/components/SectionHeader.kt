@@ -31,7 +31,7 @@ fun SectionHeader(
     ) {
         Text(
             text = title,
-            fontSize = 20.sp,
+            fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = colors.customPrimaryText,
         )

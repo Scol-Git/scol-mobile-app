@@ -138,7 +138,8 @@ fun String.toShortDate(): String {
 }
 
 fun String.toMonthNumber(): Int? {
-    return when (this.trim().lowercase()) {
+    val month = this.trim().split(" ", limit = 2).firstOrNull().orEmpty()
+    return when (month.lowercase()) {
         "january" -> 1
         "february" -> 2
         "march" -> 3
@@ -153,6 +154,10 @@ fun String.toMonthNumber(): Int? {
         "december" -> 12
         else -> null
     }
+}
+
+fun String.toYearNumber(): Int? {
+    return Regex("\\d{4}").find(this.trim())?.value?.toIntOrNull()
 }
 
 fun Boolean?.orFalse() = this ?: false

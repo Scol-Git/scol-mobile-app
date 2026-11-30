@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import org.getscol.gscol.core.data.session.Session
 import org.getscol.gscol.core.domain.Result
 import org.getscol.gscol.core.helper.toMonthNumber
+import org.getscol.gscol.core.helper.toYearNumber
 import org.getscol.gscol.core.utils.DateTimeFormat
 import org.getscol.gscol.core.utils.DateTimeProvider
 import org.getscol.gscol.feature.application.data.repository.ApplicationRepository
@@ -76,13 +77,14 @@ class ApplicationFormViewmodel(
 
     private fun createApplication() {
         val currentYear = DateTimeProvider.now(DateTimeFormat.YearOnly).toIntOrNull() ?: 0
+        val selectedIntake = _applicationFormUiState.value.selectedIntake
 
         val requestBody = ApplicationCreateRequestBody(
             universityId = courseDetails.university.uniId,
             courseId = courseDetails.courseId,
             intake = IntakeRequest(
-                intakeMonth = _applicationFormUiState.value.selectedIntake?.toMonthNumber(),
-                intakeYear = currentYear
+                intakeMonth = selectedIntake?.toMonthNumber(),
+                intakeYear = selectedIntake?.toYearNumber() ?: currentYear
             )
         )
 

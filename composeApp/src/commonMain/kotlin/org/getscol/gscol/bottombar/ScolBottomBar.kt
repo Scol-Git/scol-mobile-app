@@ -48,18 +48,9 @@ fun ScolBottomBar(
 ) {
     val isDarkMode = isSystemInDarkTheme()
 
-    // For now we don't support dark mood
-   /* val backgroundColor = if (isDarkMode) {
-        Color(0xFF1C1C1E).copy(alpha = 0.85f) // Dark background
-    } else {
-        Color.White.copy(alpha = 0.85f) // Light background
-    }*/
-
-    // Define colors based on theme ~ for now we don't support dark mood
     val backgroundColor = Color.White.copy(alpha = 0.85f)
 
     val borderColor = if (isDarkMode) {
-//        Color.White.copy(alpha = 0.1f)
         Color.Black.copy(alpha = 0.08f)
     } else {
         Color.Black.copy(alpha = 0.08f)
@@ -70,6 +61,11 @@ fun ScolBottomBar(
     } else {
         appColors().customSecondaryText // Original color for light mode
     }
+
+    // ::class.qualifiedName is reflective, so the names are resolved once instead of
+    // on every recomposition of the bar.
+    val routeNames = remember(destinations) { destinations.map { it.route::class.qualifiedName } }
+    val activeRoute = currentRoute?.substringBefore("?")
 
     Box(modifier = modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
         // Blurred background layer with border
@@ -94,10 +90,8 @@ fun ScolBottomBar(
                 .padding(vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            destinations.forEach { destination ->
-                val routeClass = destination.route::class.qualifiedName
-                val isSelected = currentRoute?.substringBefore("?").equals(routeClass)
-
+            destinations.forEachIndexed { index, destination ->
+                val isSelected = activeRoute == routeNames[index]
                 val interactionSource = remember { MutableInteractionSource() }
 
                 Column(

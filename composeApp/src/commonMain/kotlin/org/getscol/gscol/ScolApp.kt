@@ -16,9 +16,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
@@ -44,6 +46,14 @@ import kotlin.time.Duration.Companion.milliseconds
 private const val BOTTOM_BAR_SCROLL_THRESHOLD = 1f
 
 private const val BOTTOM_BAR_SLIDE_DURATION_MS = 250
+
+/** How long the content must stay still before the bar comes back on its own. */
+private const val BOTTOM_BAR_IDLE_DELAY_MS = 250L
+
+/** Route names of the destinations that keep the bottom bar, resolved once per process. */
+private val topLevelRouteNames: Set<String?> by lazy {
+    TopLevelDestination.entries.mapTo(mutableSetOf()) { it.route::class.qualifiedName }
+}
 
 @OptIn(FlowPreview::class)
 @Composable
@@ -74,26 +84,36 @@ fun ScolApp(
     val currentRoute = navBackStackEntry?.destination?.route
 
     //Determine if bottom bar should show
-    val topLevelRoutes = TopLevelDestination.entries.map { it.route::class.qualifiedName }
-    val shouldShowBottomBar = topLevelRoutes.contains(
-        currentRoute?.substringBefore("?")
-    )
+    val shouldShowBottomBar = topLevelRouteNames.contains(currentRoute?.substringBefore("?"))
 
     // Hidden while the user scrolls the content up (finger moving up, list going
-    // down), shown again on the first downward scroll.
+    // down), shown again on the first downward scroll or once scrolling stops.
     var isBottomBarVisible by remember { mutableStateOf(true) }
+
+    // Bumped on every scroll frame that moves the content; the idle effect below
+    // watches it to notice when scrolling (drag or fling) has stopped.
+    val scrollActivity = remember { mutableLongStateOf(0L) }
 
     val bottomBarScrollConnection = remember {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 if (available.y < -BOTTOM_BAR_SCROLL_THRESHOLD) {
                     isBottomBarVisible = false
+                    scrollActivity.longValue++
                 } else if (available.y > BOTTOM_BAR_SCROLL_THRESHOLD) {
                     isBottomBarVisible = true
+                    scrollActivity.longValue++
                 }
                 return Offset.Zero
             }
         }
+    }
+
+    // Scrolling stopped (finger lifted and any fling settled) -> bring the bar back.
+    LaunchedEffect(Unit) {
+        snapshotFlow { scrollActivity.longValue }
+            .debounce(BOTTOM_BAR_IDLE_DELAY_MS.milliseconds)
+            .collect { isBottomBarVisible = true }
     }
 
     // A new screen always starts with the bar on screen.
@@ -104,7 +124,9 @@ fun ScolApp(
         onLogoutHandler()
     }
 
-    val isOnline by NetworkStatus.isAvailable.debounce(1000L.milliseconds).collectAsState(initial = true)
+    // Remembered so recomposition does not build a new flow and restart the collection.
+    val onlineFlow = remember { NetworkStatus.isAvailable.debounce(1000L.milliseconds) }
+    val isOnline by onlineFlow.collectAsState(initial = true)
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(

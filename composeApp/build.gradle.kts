@@ -246,15 +246,15 @@ buildkonfig {
 }
 
 //for chucker dependency control via substitute
-//val xcodeRelease = System.getenv("CONFIGURATION") == "Release"
-//
-//configurations.matching { xcodeRelease /*|| it.name.contains("Release")*/ }.configureEach {
-//    resolutionStrategy.dependencySubstitution {
-//        substitute(module("org.getscol:shared"))
-//            .using(module("org.getscol:shared-no-op:1.0.6"))
-//            .because("the inspector is a debug tool and must not ship to end users")
-//    }
-//}
+val xcodeRelease = System.getenv("CONFIGURATION") == "Release"
+
+configurations.matching { xcodeRelease /*|| it.name.contains("Release")*/ }.configureEach {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("org.getscol:shared"))
+            .using(module("org.getscol:shared-no-op:1.0.6"))
+            .because("the inspector is a debug tool and must not ship to end users")
+    }
+}
 
 /*
 # iOS QA build

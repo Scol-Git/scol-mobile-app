@@ -12,15 +12,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
@@ -33,10 +32,15 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import org.getscol.gscol.bottombar.ScolBottomBar
+import org.getscol.gscol.core.presentation.components.APP_BAR_SLIDE_DURATION_MS
+import org.getscol.gscol.core.presentation.components.AppBarsVisibilityState
+import org.getscol.gscol.core.presentation.components.LocalAppBarsVisibility
 import org.getscol.gscol.core.presentation.components.LoginPromptBottomSheet
+import org.getscol.gscol.navigation.LocalTabReselect
 import org.getscol.gscol.navigation.NavigationAction
 import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.navigation.ScolNavHost
+import org.getscol.gscol.navigation.TabReselectBus
 import org.getscol.gscol.navigation.TopLevelDestination
 import org.getscol.gscol.navigation.rememberNavigator
 import org.getscol.scol_chuker.ui.overlay.CmpChuckerOverlay
@@ -44,11 +48,6 @@ import kotlin.time.Duration.Companion.milliseconds
 
 /** Scroll deltas below this are ignored so the bar does not flicker on tiny moves. */
 private const val BOTTOM_BAR_SCROLL_THRESHOLD = 1f
-
-private const val BOTTOM_BAR_SLIDE_DURATION_MS = 250
-
-/** How long the content must stay still before the bar comes back on its own. */
-private const val BOTTOM_BAR_IDLE_DELAY_MS = 250L
 
 /** Route names of the destinations that keep the bottom bar, resolved once per process. */
 private val topLevelRouteNames: Set<String?> by lazy {
@@ -87,37 +86,28 @@ fun ScolApp(
     val shouldShowBottomBar = topLevelRouteNames.contains(currentRoute?.substringBefore("?"))
 
     // Hidden while the user scrolls the content up (finger moving up, list going
-    // down), shown again on the first downward scroll or once scrolling stops.
-    var isBottomBarVisible by remember { mutableStateOf(true) }
-
-    // Bumped on every scroll frame that moves the content; the idle effect below
-    // watches it to notice when scrolling (drag or fling) has stopped.
-    val scrollActivity = remember { mutableLongStateOf(0L) }
+    // down) and shown again only on a downward scroll - stopping does not bring
+    // them back. Shared with the screens' top bars through [LocalAppBarsVisibility].
+    val barsVisibility = remember { AppBarsVisibilityState() }
 
     val bottomBarScrollConnection = remember {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 if (available.y < -BOTTOM_BAR_SCROLL_THRESHOLD) {
-                    isBottomBarVisible = false
-                    scrollActivity.longValue++
+                    barsVisibility.isVisible = false
                 } else if (available.y > BOTTOM_BAR_SCROLL_THRESHOLD) {
-                    isBottomBarVisible = true
-                    scrollActivity.longValue++
+                    barsVisibility.isVisible = true
                 }
                 return Offset.Zero
             }
         }
     }
 
-    // Scrolling stopped (finger lifted and any fling settled) -> bring the bar back.
-    LaunchedEffect(Unit) {
-        snapshotFlow { scrollActivity.longValue }
-            .debounce(BOTTOM_BAR_IDLE_DELAY_MS.milliseconds)
-            .collect { isBottomBarVisible = true }
-    }
+    // Tapping the tab you are already on is not navigation; the screen handles it.
+    val tabReselect = remember { TabReselectBus() }
 
-    // A new screen always starts with the bar on screen.
-    LaunchedEffect(currentRoute) { isBottomBarVisible = true }
+    // A new screen always starts with the bars on screen.
+    LaunchedEffect(currentRoute) { barsVisibility.isVisible = true }
 
     LaunchedEffect(currentLogoutEvent){
         currentLogoutEvent?.let { navigator.navigateTo(Route.HomeRoute, true) }
@@ -129,52 +119,67 @@ fun ScolApp(
     val isOnline by onlineFlow.collectAsState(initial = true)
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Scaffold(
-            bottomBar = {
-                if (shouldShowBottomBar) {
-                    val barHeightPx = remember { mutableIntStateOf(0) }
-                    val slideFraction = animateFloatAsState(
-                        targetValue = if (isBottomBarVisible) 0f else 1f,
-                        animationSpec = tween(
-                            durationMillis = BOTTOM_BAR_SLIDE_DURATION_MS,
-                            easing = FastOutSlowInEasing
-                        ),
-                        label = "bottomBarSlide",
-                    )
+        CompositionLocalProvider(
+            LocalAppBarsVisibility provides barsVisibility,
+            LocalTabReselect provides tabReselect,
+        ) {
+            Scaffold(
+                bottomBar = {
+                    if (shouldShowBottomBar) {
+                        val barHeightPx = remember { mutableIntStateOf(0) }
+                        val slideFraction = animateFloatAsState(
+                            targetValue = if (barsVisibility.isVisible) 0f else 1f,
+                            animationSpec = tween(
+                                durationMillis = APP_BAR_SLIDE_DURATION_MS,
+                                easing = FastOutSlowInEasing
+                            ),
+                            label = "bottomBarSlide",
+                        )
 
-                    ScolBottomBar(
-                        destinations = TopLevelDestination.entries,
-                        currentRoute = currentRoute,
-                        onNavigateDestination = { destinations ->
-                            navigator.navigateToTopLevel(destinations)
-                        },
-                        // Both reads happen inside the layer block, so a frame of this
-                        // animation costs one draw pass: no recomposition, no re-measure,
-                        // and the bar never leaves composition.
-                        modifier = Modifier
-                            .onSizeChanged { barHeightPx.intValue = it.height }
-                            .graphicsLayer {
-                                translationY = slideFraction.value * barHeightPx.intValue
+                        ScolBottomBar(
+                            destinations = TopLevelDestination.entries,
+                            currentRoute = currentRoute,
+                            onNavigateDestination = { destination ->
+                                val isReselect = currentRoute?.substringBefore("?") ==
+                                        destination.route::class.qualifiedName
+                                if (isReselect) {
+                                    // Same tab tapped again: let the screen react and
+                                    // bring the bars back, since no route change will.
+                                    barsVisibility.isVisible = true
+                                    tabReselect.reselected(destination)
+                                } else {
+                                    navigator.navigateToTopLevel(destination)
+                                }
                             },
+                            // Both reads happen inside the layer block, so a frame of this
+                            // animation costs one draw pass: no recomposition, no re-measure,
+                            // and the bar never leaves composition.
+                            modifier = Modifier
+                                .onSizeChanged { barHeightPx.intValue = it.height }
+                                .graphicsLayer {
+                                    translationY = slideFraction.value * barHeightPx.intValue
+                                },
+                        )
+                    }
+                }
+            ) { paddingValues ->
+                // The bottom bar is translucent and floats over the content, so screens
+                // are not inset by [paddingValues]; they reserve room with
+                // ScolBottomBarDefaults.ContentOverlap instead.
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .nestedScroll(bottomBarScrollConnection)
+                ) {
+                    ScolNavHost(
+                        navController = navController,
+                        navigator = navigator,
                     )
                 }
             }
-        ) { paddingValues ->
-            // The bottom bar is translucent and floats over the content, so screens
-            // are not inset by [paddingValues]; they reserve room with
-            // ScolBottomBarDefaults.ContentOverlap instead.
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .nestedScroll(bottomBarScrollConnection)
-            ) {
-                ScolNavHost(
-                    navController = navController,
-                    navigator = navigator,
-                )
-            }
-        }
 
+
+        }
 
         AnimatedVisibility(
             visible = !isOnline,

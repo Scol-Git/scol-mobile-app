@@ -10,17 +10,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.backhandler.BackHandler
+import androidx.paging.LoadState
 import app.cash.paging.compose.collectAsLazyPagingItems
 import org.getscol.gscol.core.presentation.BaseScreen
 import org.getscol.gscol.core.presentation.components.ExitConfirmationDialog
 import org.getscol.gscol.core.presentation.components.LoginPromptBottomSheet
+import org.getscol.gscol.core.presentation.components.ScolPullToRefreshBox
 import org.getscol.gscol.core.presentation.course.CourseItemView
 import org.getscol.gscol.core.utils.closeApp
 import org.getscol.gscol.feature.home.presentation.components.HomeAppBar
+import org.getscol.gscol.navigation.LocalTabReselect
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
+import org.getscol.gscol.navigation.TopLevelDestination
+import kotlinx.coroutines.flow.filter
 import org.koin.compose.viewmodel.koinViewModel
 
+
+/** Items to jump over before animating the rest of the way to the top. */
+private const val SMOOTH_SCROLL_BACK_ITEMS = 8
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -35,9 +43,42 @@ fun HomeScreenRoot(
     }
 
     val listState = rememberLazyListState()
+    val courses = viewmodel.courses.collectAsLazyPagingItems()
 
     LaunchedEffect(Unit) {
         viewmodel.scrollResetEvent.collect { listState.scrollToItem(0) }
+    }
+
+    // True only for a refresh the user asked for (pull, or a Home tab tap), so the
+    // indicator shows for those and not for Paging's own first load.
+    var isRefreshing by remember { mutableStateOf(false) }
+
+    val refreshFeed: () -> Unit = remember(courses) {
+        {
+            isRefreshing = true
+            courses.refresh()
+        }
+    }
+
+    // Paging owns the outcome; drop the flag once its reload settles either way.
+    val refreshLoadState = courses.loadState.refresh
+    LaunchedEffect(refreshLoadState) {
+        if (refreshLoadState !is LoadState.Loading) isRefreshing = false
+    }
+
+    // Home tab tapped while already on Home: jump to the top and reload,
+    val tabReselect = LocalTabReselect.current
+    LaunchedEffect(tabReselect, courses) {
+        tabReselect.events
+            .filter { it == TopLevelDestination.HOME }
+            .collect {
+                // Long feeds are cut short first so the ride back up stays quick.
+                if (listState.firstVisibleItemIndex > SMOOTH_SCROLL_BACK_ITEMS) {
+                    listState.scrollToItem(SMOOTH_SCROLL_BACK_ITEMS)
+                }
+                listState.animateScrollToItem(0)
+                refreshFeed()
+            }
     }
 
     val academicFormSubmitTrigger by viewmodel.session.academicFormSubmitTrigger.collectAsState(
@@ -65,14 +106,20 @@ fun HomeScreenRoot(
             isUserLogin
         )
     }, isTopLevelScreen = true, showLoader = wishlistUi.isMutating) {
-        CourseItemView(
-            navigator,
-            action,
-            viewmodel.courses.collectAsLazyPagingItems(),
-            it,
-            true,
-            listState = listState
-        )
+        ScolPullToRefreshBox(
+            isRefreshing = isRefreshing,
+            onRefresh = refreshFeed,
+        ) {
+            CourseItemView(
+                navigator,
+                action,
+                courses,
+                it,
+                true,
+                listState = listState,
+                keepListWhileRefreshing = true
+            )
+        }
     }
 
     if (showExitDialog) {

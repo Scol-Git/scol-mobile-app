@@ -41,7 +41,9 @@ fun CourseItemView(
     isUsedForTopLevelScreen: Boolean = false,
     listState: LazyListState = rememberLazyListState(),
     isSearchResultScreen: Boolean = false,
-    isIneligibleScreen: Boolean = false
+    isIneligibleScreen: Boolean = false,
+    /** Keep the loaded list on screen while a pull-to-refresh reload is running. */
+    keepListWhileRefreshing: Boolean = false
 ) {
     val contentPadding = remember(values, isUsedForTopLevelScreen) {
         if (isUsedForTopLevelScreen) PaddingValues(
@@ -50,19 +52,26 @@ fun CourseItemView(
         else DEFAULT_PADDING
     }
 
-    when (val refreshState = courses.loadState.refresh) {
-        is LoadState.Loading -> {
+    val refreshState = courses.loadState.refresh
+
+    // On a manual refresh the list stays put - the pull indicator already shows the
+    // progress, so swapping in the shimmer would just make the feed flash.
+    val showShimmer = refreshState is LoadState.Loading &&
+            !(keepListWhileRefreshing && courses.itemCount > 0)
+
+    when {
+        showShimmer -> {
             CourseListShimmer(contentPadding = contentPadding)
         }
 
-        is LoadState.Error -> {
+        refreshState is LoadState.Error -> {
             FullScreenError(
                 message = refreshState.error.message ?: "Failed to load",
                 onRetry = { courses.retry() }
             )
         }
 
-        is LoadState.NotLoading -> {
+        else -> {
             if (courses.itemCount <= 0) {
                 if (isSearchResultScreen) {
                     NoSearchResultsFound { navigator.navigateBack() }

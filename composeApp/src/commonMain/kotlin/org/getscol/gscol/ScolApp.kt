@@ -36,9 +36,11 @@ import org.getscol.gscol.core.presentation.components.APP_BAR_SLIDE_DURATION_MS
 import org.getscol.gscol.core.presentation.components.AppBarsVisibilityState
 import org.getscol.gscol.core.presentation.components.LocalAppBarsVisibility
 import org.getscol.gscol.core.presentation.components.LoginPromptBottomSheet
+import org.getscol.gscol.navigation.LocalTabReselect
 import org.getscol.gscol.navigation.NavigationAction
 import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.navigation.ScolNavHost
+import org.getscol.gscol.navigation.TabReselectBus
 import org.getscol.gscol.navigation.TopLevelDestination
 import org.getscol.gscol.navigation.rememberNavigator
 import org.getscol.scol_chuker.ui.overlay.CmpChuckerOverlay
@@ -101,6 +103,9 @@ fun ScolApp(
         }
     }
 
+    // Tapping the tab you are already on is not navigation; the screen handles it.
+    val tabReselect = remember { TabReselectBus() }
+
     // A new screen always starts with the bars on screen.
     LaunchedEffect(currentRoute) { barsVisibility.isVisible = true }
 
@@ -114,7 +119,10 @@ fun ScolApp(
     val isOnline by onlineFlow.collectAsState(initial = true)
 
     Box(modifier = Modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalAppBarsVisibility provides barsVisibility) {
+        CompositionLocalProvider(
+            LocalAppBarsVisibility provides barsVisibility,
+            LocalTabReselect provides tabReselect,
+        ) {
             Scaffold(
                 bottomBar = {
                     if (shouldShowBottomBar) {
@@ -131,8 +139,17 @@ fun ScolApp(
                         ScolBottomBar(
                             destinations = TopLevelDestination.entries,
                             currentRoute = currentRoute,
-                            onNavigateDestination = { destinations ->
-                                navigator.navigateToTopLevel(destinations)
+                            onNavigateDestination = { destination ->
+                                val isReselect = currentRoute?.substringBefore("?") ==
+                                        destination.route::class.qualifiedName
+                                if (isReselect) {
+                                    // Same tab tapped again: let the screen react and
+                                    // bring the bars back, since no route change will.
+                                    barsVisibility.isVisible = true
+                                    tabReselect.reselected(destination)
+                                } else {
+                                    navigator.navigateToTopLevel(destination)
+                                }
                             },
                             // Both reads happen inside the layer block, so a frame of this
                             // animation costs one draw pass: no recomposition, no re-measure,

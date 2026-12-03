@@ -103,9 +103,9 @@ fun ScolBottomBar(
                             interactionSource = interactionSource,
                             indication = null // No ripple
                         ) {
-                            if (!isSelected) {
-                                onNavigateDestination(destination)
-                            }
+                            // Taps on the current tab are forwarded too: the host turns
+                            // them into a reselect (Home scrolls up and refreshes).
+                            onNavigateDestination(destination)
                         }
                         .padding(vertical = 4.dp)
                 ) {

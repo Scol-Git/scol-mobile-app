@@ -17,15 +17,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Headset
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
@@ -48,6 +50,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.getscol.gscol.core.presentation.BaseScreen
+import org.getscol.gscol.core.presentation.components.ConfirmationBottomSheet
+import org.getscol.gscol.core.presentation.components.ScolBottomSheet
+import org.getscol.gscol.core.presentation.components.ErrorMsgBottomSheet
+import org.getscol.gscol.navigation.AccountDeletionEventManager
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.navigation.TopLevelDestination
@@ -87,12 +93,14 @@ fun ProfileScreen(
     viewmodel: ProfileViewmodel = koinViewModel()
 ) {
     val onAction = viewmodel::onAction
+    val state by viewmodel.state.collectAsState()
     val isUserLogin by viewmodel.session.isUserLoggedIn.collectAsState(false)
     val fullName by viewmodel.session.userFullName.collectAsState(initial = null)
     val joinedAt by viewmodel.session.userJoinedAt.collectAsState(initial = null)
 
     // Bottom sheet visibility + state
     var showLogoutSheet by remember { mutableStateOf(false) }
+    var showDeleteAccountSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
 
@@ -100,6 +108,20 @@ fun ProfileScreen(
     val performLogout: () -> Unit = {
         onAction(ProfileAction.OnResetPref)
         navigator?.navigateTo(Route.HomeRoute, true)
+    }
+
+    // Deletion ends the same way a logout does — back on home — and the success sheet is
+    // raised by ScolApp, since this screen is no longer composed by then.
+    val performDeleteAccount: () -> Unit = {
+        onAction(
+            ProfileAction.OnDeleteAccount {
+                navigator?.navigateTo(Route.HomeRoute, true)
+                AccountDeletionEventManager.sendDeletionSuccess(
+                    "Your account has been deleted. Log in within the next 7 days if you " +
+                            "change your mind and we will bring it back."
+                )
+            }
+        )
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -148,8 +170,51 @@ fun ProfileScreen(
             )
 
             HorizontalDivider(color = DividerColor, thickness = 1.dp)
+
+            ProfileMenuItem(
+                icon = Icons.Default.DeleteOutline,
+                title = "Delete Account",
+                subtitle = "Permanently remove your account",
+                onClick = { showDeleteAccountSheet = true },
+                isDestructive = true
+            )
+
+            HorizontalDivider(color = DividerColor, thickness = 1.dp)
+        }
+
+        // Blocks the menu while the deletion request is in flight.
+        if (state.isDeletingAccount) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.15f))
+                    .clickable(enabled = false) {},
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(color = PrimaryRed)
+            }
         }
     }
+
+    // ── Delete account confirmation bottom sheet ───────────────────────
+    ConfirmationBottomSheet(
+        showBottomSheet = showDeleteAccountSheet,
+        onDismiss = { showDeleteAccountSheet = false },
+        title = "Delete Account?",
+        message = "Your account will be scheduled for deletion. If you log back in within " +
+                "7 days, it will be restored and nothing is lost. After 7 days your account " +
+                "and all its data are permanently deleted.",
+        confirmButtonText = "Yes, Delete Account",
+        cancelButtonText = "Keep My Account",
+        onConfirm = performDeleteAccount
+    )
+
+    // ── Deletion failed ────────────────────────────────────────────────
+    ErrorMsgBottomSheet(
+        showBottomSheet = state.deleteErrorMessage != null,
+        onDismiss = { onAction(ProfileAction.OnDismissDeleteError) },
+        message = state.deleteErrorMessage.orEmpty()
+    )
 
     // ── Logout confirmation bottom sheet ───────────────────────────────
     if (showLogoutSheet) {
@@ -181,11 +246,11 @@ private fun LogoutConfirmationSheet(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
+    ScolBottomSheet(
         sheetState = sheetState,
-        containerColor = Color.White,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+        onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        dragHandle = { BottomSheetDefaults.DragHandle() },
     ) {
         Column(
             modifier = Modifier

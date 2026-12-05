@@ -12,4 +12,7 @@ interface AuthRepository {
     suspend fun verifyOtp(otp: String): Result<Unit, DataError>
     suspend fun resendOtp(): Result<ResendOtpResponse, DataError>
     suspend fun forgotPassword(phone: String, newPassword: String): Result<ForgotPasswordResponse, DataError>
+
+    /** Deletes the account and, on success, clears the session the way a logout does. */
+    suspend fun deleteAccount(): Result<Unit, DataError>
 }

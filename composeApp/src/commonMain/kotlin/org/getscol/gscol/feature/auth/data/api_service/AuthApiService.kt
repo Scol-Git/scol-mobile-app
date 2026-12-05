@@ -1,5 +1,6 @@
 package org.getscol.gscol.feature.auth.data.api_service
 
+import org.getscol.gscol.core.domain.BaseResponse
 import org.getscol.gscol.core.domain.DataError
 import org.getscol.gscol.core.domain.Result
 import org.getscol.gscol.feature.auth.domain.model.ForgotPasswordResponse
@@ -28,5 +29,7 @@ interface AuthApiService {
         phone: String,
         newPassword: String
     ): Result<ForgotPasswordResponse, DataError>
+
+    suspend fun deleteAccount(): Result<BaseResponse, DataError>
 
 }

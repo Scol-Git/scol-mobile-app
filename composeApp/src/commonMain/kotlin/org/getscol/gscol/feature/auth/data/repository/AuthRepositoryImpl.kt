@@ -104,6 +104,16 @@ class AuthRepositoryImpl(
         }
     }
 
+    override suspend fun deleteAccount(): Result<Unit, DataError> {
+        return when (val result = authApiService.deleteAccount()) {
+            is Result.Success -> {
+                session.resetUserPref()
+                Result.Success(Unit)
+            }
+            is Result.Error -> Result.Error(result.error)
+        }
+    }
+
     private fun otpSessionExpiredError(): DataError =
         DataError.RemoteMessage(
             message = "Your OTP session has expired. Please request a new code.",

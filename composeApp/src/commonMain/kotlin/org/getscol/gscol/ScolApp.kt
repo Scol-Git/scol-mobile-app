@@ -33,9 +33,11 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import org.getscol.gscol.bottombar.ScolBottomBar
 import org.getscol.gscol.core.presentation.components.APP_BAR_SLIDE_DURATION_MS
+import org.getscol.gscol.core.presentation.components.ApiResponseBottomSheet
 import org.getscol.gscol.core.presentation.components.AppBarsVisibilityState
 import org.getscol.gscol.core.presentation.components.LocalAppBarsVisibility
 import org.getscol.gscol.core.presentation.components.LoginPromptBottomSheet
+import org.getscol.gscol.navigation.AccountDeletionEventManager
 import org.getscol.gscol.navigation.LocalTabReselect
 import org.getscol.gscol.navigation.NavigationAction
 import org.getscol.gscol.navigation.Route
@@ -63,6 +65,9 @@ fun ScolApp(
     val navController = rememberNavController()
 
     var authMessage by remember { mutableStateOf<String?>(null) }
+    // Account deletion drops the user on home, so the confirmation is shown from here
+    // rather than from the profile screen that started it.
+    var accountDeletedMessage by remember { mutableStateOf<String?>(null) }
     val navigator = rememberNavigator(navController) { msg ->
         authMessage = msg
     }
@@ -75,6 +80,22 @@ fun ScolApp(
                 authMessage = null
                 navigator.navigateTo(Route.Login)
             }
+        )
+    }
+
+    LaunchedEffect(Unit) {
+        AccountDeletionEventManager.deletionSuccessEvent.collect { message ->
+            accountDeletedMessage = message
+        }
+    }
+
+    accountDeletedMessage?.let { message ->
+        ApiResponseBottomSheet(
+            showBottomSheet = true,
+            onDismiss = { accountDeletedMessage = null },
+            isSuccess = true,
+            title = "Account Deleted",
+            message = message
         )
     }
 

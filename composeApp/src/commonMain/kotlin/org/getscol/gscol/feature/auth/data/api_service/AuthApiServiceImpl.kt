@@ -1,12 +1,14 @@
 package org.getscol.gscol.feature.auth.data.api_service
 
 import io.ktor.client.HttpClient
+import io.ktor.client.request.delete
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import org.getscol.gscol.core.data.network.markAsNoAuth
 import org.getscol.gscol.core.data.network.newSafeApiCall
+import org.getscol.gscol.core.domain.BaseResponse
 import org.getscol.gscol.core.domain.DataError
 import org.getscol.gscol.core.domain.Result
 import org.getscol.gscol.feature.auth.domain.model.ForgotPasswordRequest
@@ -91,6 +93,11 @@ class AuthApiServiceImpl(
                 markAsNoAuth()
             }
         }
+    }
+
+    // Dummy endpoint until the real account-deletion API lands.
+    override suspend fun deleteAccount(): Result<BaseResponse, DataError> {
+        return newSafeApiCall { httpClient.delete("delete") }
     }
 
 }

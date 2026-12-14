@@ -105,6 +105,7 @@ class OtpVerificationViewModel(
                     }
 
                     // Stop timers on success
+                    session.applicationApplyTrigger()
                     expirationTimerJob?.cancel()
                     resendTimerJob?.cancel()
                 }

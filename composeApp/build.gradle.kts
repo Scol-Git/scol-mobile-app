@@ -167,10 +167,10 @@ android {
     flavorDimensions += "environment"
 
     productFlavors {
-        create("qa") {
+        create("dev") {
             dimension = "environment"
             applicationIdSuffix = ".qa"
-            resValue("string", "app_name", "SCOL QA")
+            resValue("string", "app_name", "SCOL DEV")
             versionNameSuffix = "-qa"
         }
         create("prod") {
@@ -221,12 +221,12 @@ buildkonfig {
     defaultConfigs {
         // detect which flavor is being built from task name
         val isQa = gradle.startParameter.taskNames.any {
-            it.contains("qa", ignoreCase = true)
+            it.contains("dev", ignoreCase = true)
         } || (project.findProperty("env") as? String) == "qa"
 
         val baseURL = if (isQa) {
-            localProperties.getProperty("qa.base.url", "").also {
-                println("BuildKonfig: Using QA URL → $it")
+            localProperties.getProperty("dev.base.url", "").also {
+                println("BuildKonfig: Using DEV URL → $it")
             }
         } else {
             localProperties.getProperty("base.url", "").also {

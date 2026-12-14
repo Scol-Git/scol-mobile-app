@@ -104,8 +104,8 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun deleteAccount(): Result<Unit, DataError> {
-        return when (val result = authApiService.deleteAccount()) {
+    override suspend fun deleteAccount(password: String): Result<Unit, DataError> {
+        return when (val result = authApiService.deleteAccount(password)) {
             is Result.Success -> {
                 session.resetUserPref()
                 Result.Success(Unit)

@@ -30,6 +30,6 @@ interface AuthApiService {
         newPassword: String
     ): Result<ForgotPasswordResponse, DataError>
 
-    suspend fun deleteAccount(): Result<BaseResponse, DataError>
+    suspend fun deleteAccount(password: String): Result<BaseResponse, DataError>
 
 }

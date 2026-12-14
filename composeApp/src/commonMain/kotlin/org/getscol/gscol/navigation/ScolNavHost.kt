@@ -29,6 +29,7 @@ import org.getscol.gscol.feature.course_details.presentation.course_details.Cour
 import org.getscol.gscol.feature.home.presentation.HomeScreenRoot
 import org.getscol.gscol.feature.home.presentation.InEligibleScreenRoute
 import org.getscol.gscol.feature.profile.presentation.ProfileScreenRoute
+import org.getscol.gscol.feature.profile.presentation.delete_account.DeleteAccountScreenRoute
 import org.getscol.gscol.feature.profile.presentation.edit_profile.EditProfileScreenRoute
 import org.getscol.gscol.feature.search.domain.model.AdvancedSearchParams
 import org.getscol.gscol.feature.search.presentation.advance_search.AdvancedSearchScreenRoot
@@ -87,6 +88,9 @@ fun ScolNavHost(
         }
         composableNoAnimation<Route.EditProfile> {
             EditProfileScreenRoute(navigator = navigator)
+        }
+        composableNoAnimation<Route.DeleteAccount> {
+            DeleteAccountScreenRoute(navigator = navigator)
         }
         composableNoAnimation<Route.Consultant> {
             ConsultantScreenRoot(navigator = navigator)

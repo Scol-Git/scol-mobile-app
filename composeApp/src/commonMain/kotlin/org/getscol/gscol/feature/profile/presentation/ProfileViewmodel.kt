@@ -20,6 +20,9 @@ class ProfileViewmodel(
     fun onAction(action: ProfileAction) {
         when (action) {
             is ProfileAction.OnResetPref -> resetPref()
+            is ProfileAction.OnPasswordChange ->
+                _state.value = _state.value.copy(password = action.password)
+
             is ProfileAction.OnDeleteAccount -> deleteAccount(action.onDeleted)
             is ProfileAction.OnDismissDeleteError ->
                 _state.value = _state.value.copy(deleteErrorMessage = null)
@@ -43,7 +46,7 @@ class ProfileViewmodel(
         viewModelScope.launch {
             _state.value = _state.value.copy(isDeletingAccount = true, deleteErrorMessage = null)
 
-            when (val result = authRepository.deleteAccount()) {
+            when (val result = authRepository.deleteAccount(_state.value.password)) {
                 is Result.Success -> {
                     _state.value = _state.value.copy(isDeletingAccount = false)
                     onDeleted()
@@ -61,12 +64,17 @@ class ProfileViewmodel(
 }
 
 data class ProfileState(
+    val password: String = "",
     val isDeletingAccount: Boolean = false,
     val deleteErrorMessage: String? = null,
-)
+) {
+    /** Deletion can only be confirmed once a password has been typed. */
+    val canDeleteAccount: Boolean get() = password.isNotBlank() && !isDeletingAccount
+}
 
 sealed interface ProfileAction {
     data object OnResetPref : ProfileAction
+    data class OnPasswordChange(val password: String) : ProfileAction
     data class OnDeleteAccount(val onDeleted: () -> Unit) : ProfileAction
     data object OnDismissDeleteError : ProfileAction
 }

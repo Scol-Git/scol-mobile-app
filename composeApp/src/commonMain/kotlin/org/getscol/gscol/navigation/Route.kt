@@ -26,6 +26,9 @@ sealed interface Route {
     object EditProfile : Route
 
     @Serializable
+    object DeleteAccount : Route
+
+    @Serializable
     object Login : Route
 
     @Serializable

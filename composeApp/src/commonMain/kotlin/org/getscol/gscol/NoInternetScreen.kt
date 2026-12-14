@@ -31,8 +31,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.theme.appColors
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.app_name
 import scol.composeapp.generated.resources.ic_wifi_off
+import scol.composeapp.generated.resources.no_internet_connection
+import scol.composeapp.generated.resources.no_internet_message
 
 @Composable
 fun NoInternetScreen() {
@@ -70,7 +74,7 @@ fun NoInternetScreen() {
             Spacer(Modifier.height(24.dp))
 
             Text(
-                text = "SCOL",
+                text = stringResource(Res.string.app_name),
                 style = MaterialTheme.typography.labelSmall,
                 color = appColors().customPrimary,
                 letterSpacing = 2.sp
@@ -78,12 +82,12 @@ fun NoInternetScreen() {
 
             Spacer(Modifier.height(8.dp))
 
-            Text("No internet connection", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(Res.string.no_internet_connection), style = MaterialTheme.typography.titleLarge)
 
             Spacer(Modifier.height(10.dp))
 
             Text(
-                text = "Check your Wi-Fi or mobile data and you'll be back automatically.",
+                text = stringResource(Res.string.no_internet_message),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

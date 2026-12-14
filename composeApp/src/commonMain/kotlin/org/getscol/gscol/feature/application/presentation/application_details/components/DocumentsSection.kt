@@ -56,7 +56,21 @@ import org.getscol.gscol.feature.application.domain.model.response.UploadedDocum
 import org.getscol.gscol.feature.application.presentation.DocumentCategoryState
 import org.getscol.gscol.feature.application.presentation.application_details.ApplicationDetailAction
 import org.getscol.gscol.feature.application.presentation.application_details.DocumentTheme
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.add_another_file
+import scol.composeapp.generated.resources.add_file
+import scol.composeapp.generated.resources.cd_collapse
+import scol.composeapp.generated.resources.cd_delete_file
+import scol.composeapp.generated.resources.cd_document_icon
+import scol.composeapp.generated.resources.cd_expand
+import scol.composeapp.generated.resources.documents
+import scol.composeapp.generated.resources.file_count
+import scol.composeapp.generated.resources.in_progress
+import scol.composeapp.generated.resources.multi
+import scol.composeapp.generated.resources.pending
+import scol.composeapp.generated.resources.verified
 
 @Composable
 fun DocumentsSection(
@@ -71,7 +85,7 @@ fun DocumentsSection(
             .padding(top = 8.dp, bottom = 16.dp)
     ) {
         Text(
-            text = "Documents",
+            text = stringResource(Res.string.documents),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = DocumentTheme.TextPrimary,
@@ -161,7 +175,7 @@ fun DocumentCategoryCard(
                     if (category.isMultipleAllowed == true) MultiBadge()
                     Icon(
                         imageVector = Icons.Default.KeyboardArrowDown,
-                        contentDescription = if (isExpanded) "Collapse" else "Expand",
+                        contentDescription = if (isExpanded) stringResource(Res.string.cd_collapse) else stringResource(Res.string.cd_expand),
                         tint = DocumentTheme.TextSecondary,
                         modifier = Modifier.size(22.dp).rotate(chevronAngle)
                     )
@@ -196,7 +210,7 @@ fun DocumentCategoryCard(
 
                     if(category.canDocumentUpload) {
                         AddFileButton(
-                            label = if (category.uploadedDocuments.isEmpty()) "Add file" else "+ Add another file",
+                            label = if (category.uploadedDocuments.isEmpty()) stringResource(Res.string.add_file) else stringResource(Res.string.add_another_file),
                             onClick = { pickPdf() }
                         )
                     } else {
@@ -247,7 +261,7 @@ fun DocumentIconTile(status: DocumentCategoryState) {
     ) {
         AsyncImage(
             model = Res.getUri("files/ic_doc.svg"),
-            contentDescription = "Document Icon",
+            contentDescription = stringResource(Res.string.cd_document_icon),
             contentScale = ContentScale.Fit,
             modifier = Modifier.size(28.dp)
         )
@@ -257,9 +271,9 @@ fun DocumentIconTile(status: DocumentCategoryState) {
 @Composable
 fun DocumentStatusRow(status: DocumentCategoryState, fileCount: Int) {
     val (label, color) = when (status) {
-        DocumentCategoryState.VERIFIED -> "Verified" to DocumentTheme.Verified
-        DocumentCategoryState.IN_PROGRESS -> "In progress" to DocumentTheme.InProgress
-        DocumentCategoryState.PENDING -> "Pending" to DocumentTheme.Pending
+        DocumentCategoryState.VERIFIED -> stringResource(Res.string.verified) to DocumentTheme.Verified
+        DocumentCategoryState.IN_PROGRESS -> stringResource(Res.string.in_progress) to DocumentTheme.InProgress
+        DocumentCategoryState.PENDING -> stringResource(Res.string.pending) to DocumentTheme.Pending
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(color))
@@ -267,7 +281,7 @@ fun DocumentStatusRow(status: DocumentCategoryState, fileCount: Int) {
         Text(text = label, fontSize = 11.sp, color = color, fontWeight = FontWeight.Medium)
         if (fileCount > 0) {
             Text(
-                text = " · $fileCount file${if (fileCount > 1) "s" else ""}",
+                text = " · " + pluralStringResource(Res.plurals.file_count, fileCount, fileCount),
                 fontSize = 11.sp,
                 color = DocumentTheme.TextSecondary
             )
@@ -284,7 +298,7 @@ fun MultiBadge() {
             .padding(horizontal = 10.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text("Multi", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF2C5CC5))
+        Text(stringResource(Res.string.multi), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF2C5CC5))
     }
 }
 
@@ -301,7 +315,7 @@ fun FileRow(file: UploadedDocument, showDltIcon : Boolean, onDelete: () -> Unit)
     ) {
         AsyncImage(
             model = Res.getUri("files/ic_file.svg"),
-            contentDescription = "Document Icon",
+            contentDescription = stringResource(Res.string.cd_document_icon),
             contentScale = ContentScale.Fit,
             modifier = Modifier.size(18.dp)
         )
@@ -332,7 +346,7 @@ fun FileRow(file: UploadedDocument, showDltIcon : Boolean, onDelete: () -> Unit)
         ) {
             Icon(
                 imageVector = if (showDltIcon) Icons.Default.Delete else Icons.Default.Lock,
-                contentDescription = "Delete file",
+                contentDescription = stringResource(Res.string.cd_delete_file),
                 tint = DocumentTheme.Primary,
                 modifier = Modifier.size(16.dp)
             )

@@ -19,8 +19,11 @@ import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.theme.appColors
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.check_ineligible_courses
+import scol.composeapp.generated.resources.check_your_eligibility
 import scol.composeapp.generated.resources.eligibility_icon
 
 @Composable
@@ -51,7 +54,7 @@ fun EligibilityButton(navigator: Navigator, isUserFillupAcademicForm: Boolean, i
         )
         Spacer(modifier = Modifier.width(20.dp))
         Text(
-            text = if(!isUserLogin || !isUserFillupAcademicForm) "Check Your Eligibility" else "Check Ineligible Courses",
+            text = if(!isUserLogin || !isUserFillupAcademicForm) stringResource(Res.string.check_your_eligibility) else stringResource(Res.string.check_ineligible_courses),
             color = appColors().customPrimary,
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold

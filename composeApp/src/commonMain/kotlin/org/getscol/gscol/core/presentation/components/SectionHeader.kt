@@ -16,6 +16,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_info
 
 @Composable
 fun SectionHeader(
@@ -43,7 +46,7 @@ fun SectionHeader(
                 Icon(
                     modifier= Modifier.width(20.dp),
                     imageVector = Icons.Default.Info,
-                    contentDescription = "Info",
+                    contentDescription = stringResource(Res.string.cd_info),
                     tint = colors.customPrimary,
                 )
             }

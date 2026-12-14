@@ -19,6 +19,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.edit
 
 @Composable
 fun ProfileInfoSectionCard(
@@ -48,7 +51,7 @@ fun ProfileInfoSectionCard(
             )
             if (isEditable && onEditClick != null) {
                 Text(
-                    text = "Edit",
+                    text = stringResource(Res.string.edit),
                     color = colors.customPrimary,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,

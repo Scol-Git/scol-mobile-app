@@ -26,16 +26,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.are_you_sure
+import scol.composeapp.generated.resources.go_back
+import scol.composeapp.generated.resources.yes_submit
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ConfirmationBottomSheet(
     showBottomSheet: Boolean = false,
     onDismiss: () -> Unit,
-    title: String = "Are You Sure?",
+    title: String = stringResource(Res.string.are_you_sure),
     message: String,
-    confirmButtonText: String = "Yes, Submit",
-    cancelButtonText: String = "Go Back",
+    confirmButtonText: String = stringResource(Res.string.yes_submit),
+    cancelButtonText: String = stringResource(Res.string.go_back),
     onConfirm: () -> Unit
 ) {
 

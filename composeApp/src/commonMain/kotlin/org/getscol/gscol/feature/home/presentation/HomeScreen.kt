@@ -24,7 +24,10 @@ import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.navigation.TopLevelDestination
 import kotlinx.coroutines.flow.filter
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.login_to_add_wishlist
 
 
 /** Items to jump over before animating the rest of the way to the top. */
@@ -128,7 +131,7 @@ fun HomeScreenRoot(
 
     if(wishlistUi.showLoginPromptBottomSheet){
         LoginPromptBottomSheet(
-            message = "Please login to add courses in Wishlist",
+            message = stringResource(Res.string.login_to_add_wishlist),
             onDismiss = { action(HomeAction.OnHideLoginPromptBottomSheet) },
             onLoginClick = {
                 action(HomeAction.OnHideLoginPromptBottomSheet)

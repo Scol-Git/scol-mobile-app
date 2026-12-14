@@ -66,18 +66,38 @@ import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.navigation.Route.ApplicationFormRoute
 import org.getscol.gscol.navigation.Route.Login
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.about_us
+import scol.composeapp.generated.resources.academic_requirements
+import scol.composeapp.generated.resources.application_fee
+import scol.composeapp.generated.resources.available
+import scol.composeapp.generated.resources.campus_life
+import scol.composeapp.generated.resources.cd_course_hero_image
+import scol.composeapp.generated.resources.close
+import scol.composeapp.generated.resources.course_details
+import scol.composeapp.generated.resources.fees_and_scholarships
+import scol.composeapp.generated.resources.initial_deposit
+import scol.composeapp.generated.resources.intake_dates
+import scol.composeapp.generated.resources.intakes
+import scol.composeapp.generated.resources.location
+import scol.composeapp.generated.resources.read_more
+import scol.composeapp.generated.resources.scholarships
+import scol.composeapp.generated.resources.tab_about_us
+import scol.composeapp.generated.resources.tuition_fees
+import scol.composeapp.generated.resources.video_number
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private val DEFAULT_TAB_TITLES = listOf(
-    "About us",
-    "Campus Life",
-    "Location",
-    "Academic Requirements",
-    "Fees & Scholarships",
-    "Intake Dates",
+    Res.string.tab_about_us,
+    Res.string.campus_life,
+    Res.string.location,
+    Res.string.academic_requirements,
+    Res.string.fees_and_scholarships,
+    Res.string.intake_dates,
 )
 
 private val SECTION_COUNT = DEFAULT_TAB_TITLES.size
@@ -146,7 +166,7 @@ fun CourseDetailsScreen(
     onOpenMapsUrl: (String) -> Unit = {},
 ) {
     BaseScreen(
-        title = "Course Details",
+        title = stringResource(Res.string.course_details),
         onBackPress = onBack,
         showLoader = state.isLoading,
     ) { paddingValues ->
@@ -157,8 +177,9 @@ fun CourseDetailsScreen(
         val colors = appColors()
         val selectedInfoMeta = remember { mutableStateOf<InfoMetaData?>(null) }
         val metaByKey = remember(details.meta) { details.meta.associateBy { it.infoKey } }
-        val tabTitles = remember(details.tabs) {
-            details.tabs.map { it.label }.ifEmpty { DEFAULT_TAB_TITLES }
+        val defaultTabTitles = DEFAULT_TAB_TITLES.map { stringResource(it) }
+        val tabTitles = remember(details.tabs, defaultTabTitles) {
+            details.tabs.map { it.label }.ifEmpty { defaultTabTitles }
         }
         /* Each section's top measured in scroll-content pixels. A plain array because it is
            written during layout on every scroll frame and is only read when a tab is tapped. */
@@ -262,7 +283,7 @@ fun CourseDetailsScreen(
                         CampusLifeSection(
                             items = details.campusLife?.videoUrls.orEmpty().mapIndexed { index, url ->
                                 CampusLifeItem(
-                                    title = "Video ${index + 1}",
+                                    title = stringResource(Res.string.video_number, index + 1),
                                     thumbnailUrl = null,
                                     duration = null,
                                     count = null,
@@ -283,7 +304,7 @@ fun CourseDetailsScreen(
                     Spacer(modifier = Modifier.height(24.dp))
                     Column(modifier = sectionModifiers[3]) {
                         SectionHeader(
-                            title = "Academic Requirements",
+                            title = stringResource(Res.string.academic_requirements),
                             showInfoIcon = details.academicRequirements?.infoKey
                                 ?.let { metaByKey[it]?.information?.isNotEmpty() == true } == true,
                             onInfoClick = {
@@ -313,7 +334,7 @@ fun CourseDetailsScreen(
                     Spacer(modifier = Modifier.height(24.dp))
                     Column(modifier = sectionModifiers[4]) {
                         SectionHeader(
-                            title = "Fees & Scholarships",
+                            title = stringResource(Res.string.fees_and_scholarships),
                             showInfoIcon = details.feesAndScholarships?.infoKey
                                 ?.let { metaByKey[it]?.information?.isNotEmpty() == true } == true,
                             onInfoClick = {
@@ -329,7 +350,7 @@ fun CourseDetailsScreen(
                                 currencyCode.ifBlank { null }?.let { iso4217CurrencySymbol(it) }
                             val frequency = tf.frequency.orEmpty()
                             KeyValueRow(
-                                label = "Tuition Fees",
+                                label = stringResource(Res.string.tuition_fees),
                                 value = listOfNotNull(
                                     listOfNotNull(
                                         currencyLabel,
@@ -339,15 +360,15 @@ fun CourseDetailsScreen(
                             )
                         }
                         details.feesAndScholarships?.items?.initialDeposit?.let { dep ->
-                            KeyValueRow(label = "Initial Deposit", value = dep)
+                            KeyValueRow(label = stringResource(Res.string.initial_deposit), value = dep)
                         }
                         details.feesAndScholarships?.items?.applicationFee?.let { fee ->
-                            KeyValueRow(label = "Application Fee", value = fee)
+                            KeyValueRow(label = stringResource(Res.string.application_fee), value = fee)
                         }
                         if (details.feesAndScholarships?.items.hasScholarshipInfo()) {
                             KeyValueRow(
-                                label = "Scholarships",
-                                value = "Available",
+                                label = stringResource(Res.string.scholarships),
+                                value = stringResource(Res.string.available),
                                 valueColor = colors.customPrimary,
                             )
                         }
@@ -355,7 +376,7 @@ fun CourseDetailsScreen(
                     Spacer(modifier = Modifier.height(24.dp))
                     Column(modifier = sectionModifiers[5]) {
                         SectionHeader(
-                            title = "Intake Dates",
+                            title = stringResource(Res.string.intake_dates),
                             showInfoIcon = details.intakeDates?.infoKey
                                 ?.let { metaByKey[it]?.information?.isNotEmpty() == true } == true,
                             onInfoClick = {
@@ -365,7 +386,7 @@ fun CourseDetailsScreen(
                             },
                         )
                         KeyValueRow(
-                            "Intakes",
+                            stringResource(Res.string.intakes),
                             details.intakeDates?.intakes.orEmpty().joinToString(", ")
                         )
                     }
@@ -414,7 +435,7 @@ private fun InfoMetaDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Close")
+                Text(stringResource(Res.string.close))
             }
         },
         title = {
@@ -494,7 +515,7 @@ private fun BannerImage(imageUrl: String) {
     ) {
         AsyncImage(
             model = imageUrl,
-            contentDescription = "Course hero image",
+            contentDescription = stringResource(Res.string.cd_course_hero_image),
             modifier = Modifier.fillMaxWidth(),
             contentScale = ContentScale.Crop,
         )
@@ -503,10 +524,10 @@ private fun BannerImage(imageUrl: String) {
 
 @Composable
 private fun AboutUsSection(aboutUs: AboutUs?) {
-    SectionHeader(title = "About Us")
+    SectionHeader(title = stringResource(Res.string.about_us))
     Spacer(modifier = Modifier.height(8.dp))
     val text = aboutUs?.description?.joinToString("\n\n").orEmpty()
-    ReadMoreText(text = text, readMoreLabel = "Read More")
+    ReadMoreText(text = text, readMoreLabel = stringResource(Res.string.read_more))
 }
 
 @Composable
@@ -514,7 +535,7 @@ private fun CampusLifeSection(
     items: List<CampusLifeItem>,
     onItemClick: (CampusLifeItem) -> Unit,
 ) {
-    SectionHeader(title = "Campus Life")
+    SectionHeader(title = stringResource(Res.string.campus_life))
     Spacer(modifier = Modifier.height(12.dp))
     HorizontalPaddingBleed(outdent = 20.dp) {
         LazyRow(
@@ -543,7 +564,7 @@ private fun LocationSection(
     location: CourseLocation?,
     onOpenMapsUrl: (String) -> Unit,
 ) {
-    SectionHeader(title = "Location")
+    SectionHeader(title = stringResource(Res.string.location))
     Spacer(modifier = Modifier.height(12.dp))
     val coords = location?.coordinates
     val link =

@@ -22,6 +22,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.no_favourites_yet
+import scol.composeapp.generated.resources.wishlist_empty_message
 
 @Composable
 fun WishlistEmptyState(modifier: Modifier = Modifier) {
@@ -56,7 +60,7 @@ fun WishlistEmptyState(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "No favourites yet",
+                text = stringResource(Res.string.no_favourites_yet),
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 color = Color(0xFF1A1A1A),
@@ -66,7 +70,7 @@ fun WishlistEmptyState(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "Browse courses from Home or Search, then tap the heart on any course card to save it here. Your wishlist stays in sync across the app.",
+                text = stringResource(Res.string.wishlist_empty_message),
                 fontSize = 14.sp,
                 color = Color(0xFF666666),
                 textAlign = TextAlign.Center,

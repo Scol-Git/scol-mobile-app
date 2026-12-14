@@ -22,6 +22,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.want_to_withdraw
+import scol.composeapp.generated.resources.withdraw_contact_message
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,7 +68,7 @@ fun WithdrawApplicationBottomSheet(
             Spacer(Modifier.height(24.dp))
 
             Text(
-                text = "Want to Withdraw?",
+                text = stringResource(Res.string.want_to_withdraw),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF1C1C1E),
@@ -74,7 +78,7 @@ fun WithdrawApplicationBottomSheet(
             Spacer(Modifier.height(12.dp))
 
             Text(
-                text = "To withdraw your application, please contact with consultant directly.",
+                text = stringResource(Res.string.withdraw_contact_message),
                 fontSize = 15.sp,
                 color = Color(0xFF8E8E93),
                 textAlign = TextAlign.Center,

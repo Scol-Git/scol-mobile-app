@@ -12,6 +12,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.submit_application
 
 private val PrimaryRed   = Color(0xFFB5292A)
 
@@ -32,7 +35,7 @@ fun SubmitButton(
         )
     ) {
         Text(
-            text = "Submit Application",
+            text = stringResource(Res.string.submit_application),
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold
         )

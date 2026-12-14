@@ -12,7 +12,11 @@ import org.getscol.gscol.feature.home.presentation.HomeAction
 import org.getscol.gscol.feature.search.domain.model.AdvancedSearchParams
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.login_to_add_wishlist
+import scol.composeapp.generated.resources.search_result
 
 @Composable
 fun SearchResultsScreenRoot(
@@ -32,7 +36,7 @@ fun SearchResultsScreenRoot(
     val wishlistUi by viewModel.wishlistMutationUiState.collectAsState()
 
     BaseScreen(
-        title = "Search Result",
+        title = stringResource(Res.string.search_result),
         onBackPress = { navigator.navigateBack() },
         showLoader = wishlistUi.isMutating
     ) {
@@ -41,7 +45,7 @@ fun SearchResultsScreenRoot(
 
     if(wishlistUi.showLoginPromptBottomSheet){
         LoginPromptBottomSheet(
-            message = "Please login to add courses in Wishlist",
+            message = stringResource(Res.string.login_to_add_wishlist),
             onDismiss = { action(HomeAction.OnHideLoginPromptBottomSheet) },
             onLoginClick = {
                 action(HomeAction.OnHideLoginPromptBottomSheet)

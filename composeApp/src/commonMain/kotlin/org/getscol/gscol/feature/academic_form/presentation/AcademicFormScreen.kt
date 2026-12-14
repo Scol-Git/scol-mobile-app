@@ -47,6 +47,29 @@ import org.koin.compose.viewmodel.koinViewModel
 import scol.composeapp.generated.resources.Res
 import scol.composeapp.generated.resources.academic_form
 import scol.composeapp.generated.resources.academic_form_bottom_sheet_msg
+import scol.composeapp.generated.resources.are_you_sure
+import scol.composeapp.generated.resources.bachelors
+import scol.composeapp.generated.resources.check_eligibility
+import scol.composeapp.generated.resources.country
+import scol.composeapp.generated.resources.english_test_scores
+import scol.composeapp.generated.resources.go_back
+import scol.composeapp.generated.resources.gpa_cgpa
+import scol.composeapp.generated.resources.hsc
+import scol.composeapp.generated.resources.last_institute_name
+import scol.composeapp.generated.resources.listening
+import scol.composeapp.generated.resources.masters
+import scol.composeapp.generated.resources.overall_score
+import scol.composeapp.generated.resources.program_interest
+import scol.composeapp.generated.resources.reading
+import scol.composeapp.generated.resources.score
+import scol.composeapp.generated.resources.select_country
+import scol.composeapp.generated.resources.select_programme_interest
+import scol.composeapp.generated.resources.select_test_type
+import scol.composeapp.generated.resources.speaking
+import scol.composeapp.generated.resources.ssc
+import scol.composeapp.generated.resources.test_type
+import scol.composeapp.generated.resources.writing
+import scol.composeapp.generated.resources.yes_submit
 
 const val UNSELECT_TEST_TYPE = "Unselect English Test"
 const val DUOLINGO = "duolingo"
@@ -103,7 +126,7 @@ fun EligibilityScreen(
             .padding(20.dp)
     ) {
         Text(
-            text = "GPA / CGPA",
+            text = stringResource(Res.string.gpa_cgpa),
             fontSize = 18.sp,
             fontWeight = FontWeight.SemiBold,
             color = Color.Black,
@@ -116,7 +139,7 @@ fun EligibilityScreen(
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             GpaInputField(
-                label = "SSC",
+                label = stringResource(Res.string.ssc),
                 value = uiState.ssc?.gpa.orEmpty(),
                 onValueChange = { input ->
                     val gpaValue = input.toDoubleOrNull()
@@ -133,7 +156,7 @@ fun EligibilityScreen(
             )
 
             GpaInputField(
-                label = "HSC",
+                label = stringResource(Res.string.hsc),
                 value = uiState.hsc?.gpa.orEmpty(),
                 onValueChange = { input ->
                     val gpaValue = input.toDoubleOrNull()
@@ -157,7 +180,7 @@ fun EligibilityScreen(
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             GpaInputField(
-                label = "Bachelor's",
+                label = stringResource(Res.string.bachelors),
                 value = uiState.bsc?.gpa.orEmpty(),
                 onValueChange = { input ->
                     val gpaValue = input.toFloatOrNull()
@@ -174,7 +197,7 @@ fun EligibilityScreen(
             )
 
             GpaInputField(
-                label = "Master's",
+                label = stringResource(Res.string.masters),
                 value = uiState.msc?.gpa.orEmpty(),
                 onValueChange = { input ->
                     val gpaValue = input.toFloatOrNull()
@@ -194,7 +217,7 @@ fun EligibilityScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         GpaInputField(
-            label = "Last institute name",
+            label = stringResource(Res.string.last_institute_name),
             value = uiState.lastInstitute.orEmpty(),
             onValueChange = { onAction(AcademicFormAction.OnLastInstituteChange(it)) },
             modifier = Modifier.fillMaxWidth(),
@@ -206,7 +229,7 @@ fun EligibilityScreen(
 
         // English Test Scores Section
         Text(
-            text = "English Test Scores",
+            text = stringResource(Res.string.english_test_scores),
             fontSize = 18.sp,
             fontWeight = FontWeight.SemiBold,
             color = Color.Black,
@@ -222,7 +245,7 @@ fun EligibilityScreen(
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
-                    text = "Test Type",
+                    text = stringResource(Res.string.test_type),
                     fontSize = 16.sp,
                     color = Color.Black,
                 )
@@ -230,9 +253,9 @@ fun EligibilityScreen(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 MaterialDropdown(
-                    selectedValue = if (uiState.selectedTestType?.readyForSubmit == null) "Select Test Type"
+                    selectedValue = if (uiState.selectedTestType?.readyForSubmit == null) stringResource(Res.string.select_test_type)
                                     else uiState.selectedTestType.testName.orEmpty(),
-                    placeholder = "Select Test Type",
+                    placeholder = stringResource(Res.string.select_test_type),
                     options = uiState.testTypeList?.toListDropDownUiModel2() ?: emptyList(),
                     expanded = testTypeExpand,
                     onExpandedChange = { testTypeExpand = it },
@@ -252,7 +275,7 @@ fun EligibilityScreen(
                     modifier = Modifier.weight(1f)
                 ) {
                     GpaInputField(
-                        label = "Overall Score",
+                        label = stringResource(Res.string.overall_score),
                         value = uiState.selectedTestType.overallScore.orEmpty(),
                         onValueChange = { input ->
                             val inputValue = input.toDoubleOrNull()
@@ -289,7 +312,7 @@ fun EligibilityScreen(
                 ) {
                     Column {
                         GpaInputField(
-                            label = "Score",  //supported for pte
+                            label = stringResource(Res.string.score),  //supported for pte
                             value = (selectedTestType.overallScore ?: 0.0).toString(),
                             onValueChange = { input ->
                                 val inputValue = input.toDoubleOrNull()
@@ -321,7 +344,7 @@ fun EligibilityScreen(
                             horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             GpaInputField(
-                                label = "Speaking",
+                                label = stringResource(Res.string.speaking),
                                 value = (selectedTestType.sections?.getOrNull(2)?.score.orEmpty()),
                                 onValueChange = { input ->
                                     val inputValue = input.toIntOrNull()
@@ -339,7 +362,7 @@ fun EligibilityScreen(
                                 readOnly = uiState.selectedTestType.editable == false
                             )
                             GpaInputField(
-                                label = "Listening",
+                                label = stringResource(Res.string.listening),
                                 value = (selectedTestType.sections?.getOrNull(0)?.score ?: ""),
                                 onValueChange = { input ->
                                     val inputValue = input.toIntOrNull()
@@ -364,7 +387,7 @@ fun EligibilityScreen(
                             horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             GpaInputField(
-                                label = "Reading",
+                                label = stringResource(Res.string.reading),
                                 value = (selectedTestType.sections?.getOrNull(1)?.score ?: ""),
                                 onValueChange = { input ->
                                     val inputValue = input.toIntOrNull()
@@ -382,7 +405,7 @@ fun EligibilityScreen(
                                 readOnly = uiState.selectedTestType.editable == false
                             )
                             GpaInputField(
-                                label = "Writing",
+                                label = stringResource(Res.string.writing),
                                 value = (selectedTestType.sections?.getOrNull(3)?.score ?: 0.0).toString(),
                                 onValueChange = { input ->
                                     val inputValue = input.toIntOrNull()
@@ -409,7 +432,7 @@ fun EligibilityScreen(
 
         // Country Dropdown - CONVERTED TO MATERIAL STYLE
         Text(
-            text = "Country",
+            text = stringResource(Res.string.country),
             fontSize = 16.sp,
             color = Color.Black,
             modifier = Modifier.padding(bottom = 8.dp)
@@ -417,7 +440,7 @@ fun EligibilityScreen(
 
         MaterialDropdown(
             selectedValue = uiState.selectedCountryPreference?.name.orEmpty(),
-            placeholder = "Select Country",
+            placeholder = stringResource(Res.string.select_country),
             options = uiState.programmeCountryList?.toListDropDownUiModel() ?: emptyList(),
             expanded = countryExpanded,
             onExpandedChange = { countryExpanded = it },
@@ -431,7 +454,7 @@ fun EligibilityScreen(
 
         // Program Interest Dropdown - CONVERTED TO MATERIAL STYLE
         Text(
-            text = "Program Interest",
+            text = stringResource(Res.string.program_interest),
             fontSize = 16.sp,
             color = Color.Black,
             modifier = Modifier.padding(bottom = 8.dp)
@@ -439,7 +462,7 @@ fun EligibilityScreen(
 
         MaterialDropdown(
             selectedValue = uiState.selectedProgrammePreference?.name.orEmpty(),
-            placeholder = "Select Programme Interest",
+            placeholder = stringResource(Res.string.select_programme_interest),
             options = uiState.programmePreferenceList?.toListDropDownUiModel() ?: emptyList(),
             expanded = programExpanded,
             onExpandedChange = { programExpanded = it },
@@ -466,7 +489,7 @@ fun EligibilityScreen(
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
-                text = "Check Eligibility",
+                text = stringResource(Res.string.check_eligibility),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Medium,
                 color = Color.White
@@ -479,10 +502,10 @@ fun EligibilityScreen(
     ConfirmationBottomSheet(
         showBottomSheet = showBottomSheet,
         onDismiss = { showBottomSheet = false },
-        title = "Are You Sure?",
+        title = stringResource(Res.string.are_you_sure),
         message = stringResource(Res.string.academic_form_bottom_sheet_msg),
-        confirmButtonText = "Yes, Submit",
-        cancelButtonText = "Go Back",
+        confirmButtonText = stringResource(Res.string.yes_submit),
+        cancelButtonText = stringResource(Res.string.go_back),
         onConfirm = { onAction(AcademicFormAction.SubmitAcademicForm) }
     )
 

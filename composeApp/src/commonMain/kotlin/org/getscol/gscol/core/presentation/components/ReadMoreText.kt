@@ -13,13 +13,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.read_less
+import scol.composeapp.generated.resources.read_more
 
 @Composable
 fun ReadMoreText(
     text: String,
     modifier: Modifier = Modifier,
     maxLinesCollapsed: Int = 4,
-    readMoreLabel: String = "Read More",
+    readMoreLabel: String = stringResource(Res.string.read_more),
 ) {
     val colors = appColors()
     var expanded by remember { mutableStateOf(false) }
@@ -36,7 +40,7 @@ fun ReadMoreText(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
             ) {
                 Text(
-                    text = if (expanded) "Read Less" else readMoreLabel,
+                    text = if (expanded) stringResource(Res.string.read_less) else readMoreLabel,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = colors.customPrimary,

@@ -26,6 +26,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cancel
+import scol.composeapp.generated.resources.done
+import scol.composeapp.generated.resources.something_went_wrong_title
+import scol.composeapp.generated.resources.success_title
+import scol.composeapp.generated.resources.try_again
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,8 +47,8 @@ fun ApiResponseBottomSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
 
-    val resolvedTitle = title ?: if (isSuccess) "Success!" else "Something Went Wrong"
-    val resolvedButtonText = confirmButtonText ?: if (isSuccess) "Done" else "Try Again"
+    val resolvedTitle = title ?: if (isSuccess) stringResource(Res.string.success_title) else stringResource(Res.string.something_went_wrong_title)
+    val resolvedButtonText = confirmButtonText ?: if (isSuccess) stringResource(Res.string.done) else stringResource(Res.string.try_again)
 
     val iconBgColor = if (isSuccess) Color(0xFFE5F5EC) else Color(0xFFFFE5E5)
     val iconColor = if (isSuccess) Color(0xFF2E7D52) else Color(0xFF8B3838)
@@ -140,7 +147,7 @@ fun ApiResponseBottomSheet(
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Text(
-                            text = "Cancel",
+                            text = stringResource(Res.string.cancel),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF1C1C1E)

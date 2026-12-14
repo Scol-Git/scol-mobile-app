@@ -33,7 +33,18 @@ import org.getscol.gscol.navigation.AccountDeletionEventManager
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.account_deleted_message
+import scol.composeapp.generated.resources.confirm_your_password
+import scol.composeapp.generated.resources.delete_account
+import scol.composeapp.generated.resources.delete_account_password_prompt
+import scol.composeapp.generated.resources.delete_account_question
+import scol.composeapp.generated.resources.delete_account_warning
+import scol.composeapp.generated.resources.keep_my_account
+import scol.composeapp.generated.resources.password
+import scol.composeapp.generated.resources.yes_delete_account
 
 
 @Composable
@@ -41,7 +52,7 @@ fun DeleteAccountScreenRoute(
     navigator: Navigator,
     viewmodel: ProfileViewmodel = koinViewModel(),
 ) {
-    BaseScreen(title = "Delete Account", onBackPress = navigator::navigateBack) {
+    BaseScreen(title = stringResource(Res.string.delete_account), onBackPress = navigator::navigateBack) {
         DeleteAccountScreen(navigator = navigator, viewmodel = viewmodel)
     }
 }
@@ -57,13 +68,12 @@ private fun DeleteAccountScreen(
 
     // Deletion ends the same way a logout does — back on home — and the success sheet is
     // raised by ScolApp, since this screen is no longer composed by then.
+    val accountDeletedMessage = stringResource(Res.string.account_deleted_message)
     val performDeleteAccount: () -> Unit = {
         onAction(
             ProfileAction.OnDeleteAccount {
                 navigator.navigateTo(Route.HomeRoute, true)
-                AccountDeletionEventManager.sendDeletionSuccess(
-                    "Your account and all its data have been permanently deleted."
-                )
+                AccountDeletionEventManager.sendDeletionSuccess(accountDeletedMessage)
             }
         )
     }
@@ -71,7 +81,7 @@ private fun DeleteAccountScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
             Text(
-                text = "Confirm your password",
+                text = stringResource(Res.string.confirm_your_password),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = appColors().customPrimaryText
@@ -80,7 +90,7 @@ private fun DeleteAccountScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "For your security, enter your password to delete your account.",
+                text = stringResource(Res.string.delete_account_password_prompt),
                 fontSize = 14.sp,
                 color = appColors().customSecondaryText,
                 lineHeight = 20.sp
@@ -91,7 +101,7 @@ private fun DeleteAccountScreen(
             AppTextField(
                 value = state.password,
                 onValueChange = { onAction(ProfileAction.OnPasswordChange(it)) },
-                label = "Password",
+                label = stringResource(Res.string.password),
                 isPassword = true,
                 keyboardType = KeyboardType.Password
             )
@@ -99,7 +109,7 @@ private fun DeleteAccountScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             PrimaryButton(
-                text = "Delete Account",
+                text = stringResource(Res.string.delete_account),
                 enabled = state.canDeleteAccount,
                 onClick = { showConfirmSheet = true }
             )
@@ -120,11 +130,10 @@ private fun DeleteAccountScreen(
     ConfirmationBottomSheet(
         showBottomSheet = showConfirmSheet,
         onDismiss = { showConfirmSheet = false },
-        title = "Delete Account?",
-        message = "Your account and all its data will be permanently deleted. " +
-                "This cannot be undone.",
-        confirmButtonText = "Yes, Delete Account",
-        cancelButtonText = "Keep My Account",
+        title = stringResource(Res.string.delete_account_question),
+        message = stringResource(Res.string.delete_account_warning),
+        confirmButtonText = stringResource(Res.string.yes_delete_account),
+        cancelButtonText = stringResource(Res.string.keep_my_account),
         onConfirm = performDeleteAccount
     )
 

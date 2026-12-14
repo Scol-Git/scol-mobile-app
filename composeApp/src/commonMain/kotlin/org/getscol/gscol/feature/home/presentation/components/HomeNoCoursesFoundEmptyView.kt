@@ -26,6 +26,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.contact_consultant
+import scol.composeapp.generated.resources.no_courses_found
+import scol.composeapp.generated.resources.no_courses_found_message
 
 
 @Composable
@@ -65,7 +70,7 @@ fun NoCoursesFound(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "No courses found",
+                text = stringResource(Res.string.no_courses_found),
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 color = Color(0xFF1A1A1A),
@@ -75,7 +80,7 @@ fun NoCoursesFound(
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "Your academic input does not match with any available courses. To change your academic information, contact with SCOL consultant.",
+                text = stringResource(Res.string.no_courses_found_message),
                 fontSize = 14.sp,
                 color = Color(0xFF666666),
                 textAlign = TextAlign.Center,
@@ -95,7 +100,7 @@ fun NoCoursesFound(
                 )
             ) {
                 Text(
-                    text = "Contact Consultant",
+                    text = stringResource(Res.string.contact_consultant),
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp,
                     color = Color.White

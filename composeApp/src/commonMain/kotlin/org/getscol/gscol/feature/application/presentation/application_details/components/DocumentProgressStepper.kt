@@ -34,7 +34,11 @@ import androidx.compose.ui.unit.sp
 import org.getscol.gscol.feature.application.presentation.DocumentCategoryState
 import org.getscol.gscol.feature.application.presentation.DocumentProgressStep
 import org.getscol.gscol.feature.application.presentation.application_details.DocumentTheme
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_complete
+import scol.composeapp.generated.resources.document_progress
 
 private object DocumentProgressTheme {
     val CompleteGreen = Color(0xFF34C759)
@@ -77,7 +81,7 @@ fun DocumentProgressStepper(
             .padding(vertical = 14.dp),
     ) {
         Text(
-            text = "Document Progress",
+            text = stringResource(Res.string.document_progress),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             color = DocumentTheme.TextPrimary,
@@ -184,7 +188,7 @@ private fun VerifiedStepIndicator() {
     ) {
         Icon(
             imageVector = Icons.Default.Check,
-            contentDescription = "Complete",
+            contentDescription = stringResource(Res.string.cd_complete),
             tint = Color.White,
             modifier = Modifier.size(15.dp),
         )

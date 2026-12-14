@@ -44,7 +44,16 @@ import org.getscol.gscol.feature.profile.presentation.edit_profile.components.Do
 import org.getscol.gscol.feature.profile.presentation.edit_profile.components.ProfileInfoSectionCard
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_profile_photo
+import scol.composeapp.generated.resources.edit_info_contact_message
+import scol.composeapp.generated.resources.edit_information
+import scol.composeapp.generated.resources.joined_year
+import scol.composeapp.generated.resources.ok
+import scol.composeapp.generated.resources.reupload_contact_message
+import scol.composeapp.generated.resources.reupload_document
 
 @Composable
 fun EditProfileScreenRoute(
@@ -79,7 +88,7 @@ fun EditProfileScreen(
     var reuploadDialog by remember { mutableStateOf(false) }
 
     BaseScreen(
-        title = "Edit Information",
+        title = stringResource(Res.string.edit_information),
         onBackPress = onBack,
         bgColorContent = colors.customSurface,
         showLoader = uiState.isLoading,
@@ -145,15 +154,15 @@ fun EditProfileScreen(
 
     if (consultantDialog) {
         InfoDialog(
-            title = "Edit Information",
-            message = "To edit your information, please contact with SCOL consultant.",
+            title = stringResource(Res.string.edit_information),
+            message = stringResource(Res.string.edit_info_contact_message),
             onDismiss = { consultantDialog = false },
         )
     }
     if (reuploadDialog) {
         InfoDialog(
-            title = "Re-upload Document",
-            message = "To re-upload a rejected document, please contact with SCOL support.",
+            title = stringResource(Res.string.reupload_document),
+            message = stringResource(Res.string.reupload_contact_message),
             onDismiss = { reuploadDialog = false },
         )
     }
@@ -185,7 +194,7 @@ private fun ProfileHeaderCard(
             if (!imageUrl.isNullOrBlank()) {
                 AsyncImage(
                     model = imageUrl,
-                    contentDescription = "Profile photo",
+                    contentDescription = stringResource(Res.string.cd_profile_photo),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,
                 )
@@ -228,7 +237,7 @@ private fun ProfileHeaderCard(
         if (!joined.isNullOrBlank()) {
             Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = "Joined $joined",
+                text = stringResource(Res.string.joined_year, joined),
                 fontSize = 12.sp,
                 color = colors.customPrimaryText.copy(alpha = 0.6f),
             )
@@ -290,7 +299,7 @@ private fun InfoDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("OK") }
+            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.ok)) }
         },
         title = {
             Text(text = title, fontWeight = FontWeight.SemiBold)

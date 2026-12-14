@@ -41,6 +41,10 @@ import org.getscol.gscol.feature.application.presentation.application_status_tra
 import org.getscol.gscol.feature.application.presentation.application_status_tracker.GreenActive
 import org.getscol.gscol.feature.application.presentation.application_status_tracker.GreenCompleted
 import org.getscol.gscol.feature.application.presentation.application_status_tracker.GreyLightInactive
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_completed
+import scol.composeapp.generated.resources.percent_completed
 
 @Composable
 fun StepProgressBar(
@@ -77,7 +81,7 @@ fun StepProgressBar(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
 
             Text(
-                text = "${progressPercentage}% completed!",
+                text = stringResource(Res.string.percent_completed, progressPercentage),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = GreenCompleted,
@@ -131,7 +135,7 @@ private fun StepCircle(state: ApplicationStageState, size: Dp, modifier: Modifie
             ) {
                 Icon(
                     imageVector = Icons.Default.Check,
-                    contentDescription = "Completed",
+                    contentDescription = stringResource(Res.string.cd_completed),
                     tint = Color.White,
                     modifier = Modifier.size(size * 0.5f)
                 )

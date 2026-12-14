@@ -30,7 +30,11 @@ import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.navigation.TopLevelDestination
 import org.getscol.gscol.theme.appColors
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_application_tracker
+import scol.composeapp.generated.resources.cd_logo
+import scol.composeapp.generated.resources.cd_wishlist
 import scol.composeapp.generated.resources.route
 import scol.composeapp.generated.resources.scol_text_logo_2
 
@@ -57,7 +61,7 @@ fun HomeAppBar(
             ) {
                 Icon(
                     painter = painterResource(Res.drawable.scol_text_logo_2),
-                    contentDescription = "Logo",
+                    contentDescription = stringResource(Res.string.cd_logo),
                     tint = Color.Unspecified,
                     modifier = Modifier.width(50.dp).padding(bottom = 2.dp)
                 )
@@ -77,7 +81,7 @@ fun HomeAppBar(
                     IconButton(onClick = { navigator.navigateTo(Route.FavouriteRoute) }) {
                         AsyncImage(
                             model = Res.getUri("files/ic_fav.svg"),
-                            contentDescription = "Document fav",
+                            contentDescription = stringResource(Res.string.cd_wishlist),
                             contentScale = ContentScale.Fit,
                             colorFilter = ColorFilter.tint(Color(0xFF0D171B)),
                             modifier = Modifier.size(24.dp)
@@ -96,7 +100,7 @@ fun HomeAppBar(
                     IconButton(onClick = { navigator.navigateToTopLevel(TopLevelDestination.APPLICATION) }) {
                         Icon(
                             painterResource(Res.drawable.route),
-                            contentDescription = "Trace"
+                            contentDescription = stringResource(Res.string.cd_application_tracker)
                         )
                     }
                 }

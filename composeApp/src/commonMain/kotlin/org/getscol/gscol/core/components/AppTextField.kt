@@ -26,6 +26,10 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_hide_password
+import scol.composeapp.generated.resources.cd_show_password
 
 @Composable
 fun AppTextField(
@@ -77,9 +81,9 @@ fun AppTextField(
                         else
                             Icons.Default.VisibilityOff,
                         contentDescription = if (passwordVisible)
-                            "Hide password"
+                            stringResource(Res.string.cd_hide_password)
                         else
-                            "Show password"
+                            stringResource(Res.string.cd_show_password)
                     )
                 }
             }

@@ -29,6 +29,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.pull_to_refresh
+import scol.composeapp.generated.resources.release_to_refresh
 import kotlin.math.sqrt
 
 @Composable
@@ -115,8 +119,8 @@ fun PullToRefreshIndicator(
                 } else {
                     Icon(
                         imageVector = Icons.Rounded.ArrowDownward,
-                        contentDescription = if (isThresholdCrossed) "Release to refresh"
-                        else "Pull to refresh",
+                        contentDescription = if (isThresholdCrossed) stringResource(Res.string.release_to_refresh)
+                        else stringResource(Res.string.pull_to_refresh),
                         modifier = Modifier
                             .size(20.dp)
                             .graphicsLayer { rotationZ = arrowRotation },

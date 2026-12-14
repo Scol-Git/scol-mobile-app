@@ -58,7 +58,20 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cancel
+import scol.composeapp.generated.resources.delete_account
+import scol.composeapp.generated.resources.edit_information
+import scol.composeapp.generated.resources.end_session_securely
+import scol.composeapp.generated.resources.get_help_faq
+import scol.composeapp.generated.resources.joined_year
+import scol.composeapp.generated.resources.log_out
+import scol.composeapp.generated.resources.logout_confirm_message
+import scol.composeapp.generated.resources.manage_course_preferences
+import scol.composeapp.generated.resources.permanently_remove_account
+import scol.composeapp.generated.resources.preferences
 import scol.composeapp.generated.resources.profile
+import scol.composeapp.generated.resources.support_center
+import scol.composeapp.generated.resources.yes_log_out
 
 // Color constants
 private val PrimaryRed = Color(0xFFB71C1C)
@@ -124,8 +137,8 @@ fun ProfileScreen(
 
             ProfileMenuItem(
                 icon = Icons.Default.Tune,
-                title = "Preferences",
-                subtitle = "Manage your course preferences",
+                title = stringResource(Res.string.preferences),
+                subtitle = stringResource(Res.string.manage_course_preferences),
                 onClick = { navigator?.navigateTo(Route.AcademicForm) }
             )
 
@@ -133,8 +146,8 @@ fun ProfileScreen(
 
             ProfileMenuItem(
                 icon = Icons.Default.Headset,
-                title = "Support Center",
-                subtitle = "Get help & FAQ",
+                title = stringResource(Res.string.support_center),
+                subtitle = stringResource(Res.string.get_help_faq),
                 onClick = { navigator?.navigateToTopLevel(TopLevelDestination.CONSULTANT) }
             )
 
@@ -143,8 +156,8 @@ fun ProfileScreen(
             // ← opens confirmation sheet instead of logging out immediately
             ProfileMenuItem(
                 icon = Icons.AutoMirrored.Filled.ExitToApp,
-                title = "Log Out",
-                subtitle = "End your session securely",
+                title = stringResource(Res.string.log_out),
+                subtitle = stringResource(Res.string.end_session_securely),
                 onClick = { showLogoutSheet = true },
                 isDestructive = true
             )
@@ -153,8 +166,8 @@ fun ProfileScreen(
 
             ProfileMenuItem(
                 icon = Icons.Default.DeleteOutline,
-                title = "Delete Account",
-                subtitle = "Permanently remove your account",
+                title = stringResource(Res.string.delete_account),
+                subtitle = stringResource(Res.string.permanently_remove_account),
                 onClick = { navigator?.navigateTo(Route.DeleteAccount) },
                 isDestructive = true
             )
@@ -226,7 +239,7 @@ private fun LogoutConfirmationSheet(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Log Out",
+                text = stringResource(Res.string.log_out),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary
@@ -235,7 +248,7 @@ private fun LogoutConfirmationSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Are you sure you want to log out of your account?",
+                text = stringResource(Res.string.logout_confirm_message),
                 fontSize = 14.sp,
                 color = TextSecondary,
                 textAlign = TextAlign.Center,
@@ -257,7 +270,7 @@ private fun LogoutConfirmationSheet(
                     .height(52.dp)
             ) {
                 Text(
-                    text = "Yes, Log Out",
+                    text = stringResource(Res.string.yes_log_out),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -277,7 +290,7 @@ private fun LogoutConfirmationSheet(
                     .height(52.dp)
             ) {
                 Text(
-                    text = "Cancel",
+                    text = stringResource(Res.string.cancel),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -331,13 +344,13 @@ private fun ProfileHeader(
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Joined $joinYear",
+                text = stringResource(Res.string.joined_year, joinYear),
                 fontSize = 14.sp,
                 color = TextSecondary
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Edit Information",
+                text = stringResource(Res.string.edit_information),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = PrimaryRed,

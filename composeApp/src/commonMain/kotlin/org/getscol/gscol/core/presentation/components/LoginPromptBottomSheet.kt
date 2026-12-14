@@ -26,14 +26,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.log_in
+import scol.composeapp.generated.resources.login_required
+import scol.composeapp.generated.resources.maybe_later
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginPromptBottomSheet(
     message: String,
-    title: String = "Login Required",
-    loginButtonText: String = "Log In",
-    dismissButtonText: String = "Maybe Later",
+    title: String = stringResource(Res.string.login_required),
+    loginButtonText: String = stringResource(Res.string.log_in),
+    dismissButtonText: String = stringResource(Res.string.maybe_later),
     onDismiss: () -> Unit,
     onLoginClick: () -> Unit
 ) {

@@ -49,6 +49,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_logo
 import scol.composeapp.generated.resources.dont_have_account
 import scol.composeapp.generated.resources.enter_pass
 import scol.composeapp.generated.resources.enter_phone_text
@@ -109,7 +110,7 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(130.dp))
             Image(
                 painter = painterResource(resource = Res.drawable.scol_hat_logo),
-                contentDescription = "Logo",
+                contentDescription = stringResource(Res.string.cd_logo),
                 modifier = Modifier.height(70.dp),
             )
             Spacer(modifier = Modifier.height(24.dp))
@@ -251,7 +252,7 @@ private fun LoginSkipButton(
         )
         Icon(
             imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,
-            contentDescription = "Skip",
+            contentDescription = stringResource(Res.string.skip_text),
             modifier = Modifier.size(18.dp),
             tint = MaterialTheme.colorScheme.error,
         )

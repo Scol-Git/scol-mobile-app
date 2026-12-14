@@ -9,6 +9,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.ktor.websocket.Frame
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.retry
 
 @Composable
 fun PaginationError(
@@ -17,5 +20,5 @@ fun PaginationError(
     Box(
         modifier = Modifier.fillMaxWidth().padding(16.dp),
         contentAlignment = Alignment.Center
-    ) { Button(onClick = onRetry) { Frame.Text("Retry") } }
+    ) { Button(onClick = onRetry) { Frame.Text(stringResource(Res.string.retry)) } }
 }

@@ -9,7 +9,11 @@ import org.getscol.gscol.core.presentation.components.LoginPromptBottomSheet
 import org.getscol.gscol.core.presentation.course.CourseItemView
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.ineligible_courses
+import scol.composeapp.generated.resources.login_to_add_wishlist
 
 
 @Composable
@@ -21,7 +25,7 @@ fun InEligibleScreenRoute(
     val action = viewmodel::onAction
     val wishlistUi by viewmodel.wishlistMutationUiState.collectAsState()
     BaseScreen(
-        title = "Ineligible Courses",
+        title = stringResource(Res.string.ineligible_courses),
         onBackPress = { navigator.navigateBack() },
         showLoader = wishlistUi.isMutating
     ) {
@@ -35,7 +39,7 @@ fun InEligibleScreenRoute(
 
         if(wishlistUi.showLoginPromptBottomSheet){
             LoginPromptBottomSheet(
-                message = "Please login to add courses in Wishlist",
+                message = stringResource(Res.string.login_to_add_wishlist),
                 onDismiss = { action(HomeAction.OnHideLoginPromptBottomSheet) },
                 onLoginClick = {
                     action(HomeAction.OnHideLoginPromptBottomSheet)

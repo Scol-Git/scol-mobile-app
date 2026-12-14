@@ -23,7 +23,10 @@ import org.getscol.gscol.feature.consultant.presentation.components.ConsultantCa
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.consultations
 
 @Composable
 fun ConsultantScreenRoot(
@@ -64,7 +67,7 @@ fun ConsultantScreen(
 ) {
     val colors = appColors()
     BaseScreen(
-        title = "Consultations",
+        title = stringResource(Res.string.consultations),
         isTopLevelScreen = true,
         showBackButton = false,
         showLoader = state.isLoading,

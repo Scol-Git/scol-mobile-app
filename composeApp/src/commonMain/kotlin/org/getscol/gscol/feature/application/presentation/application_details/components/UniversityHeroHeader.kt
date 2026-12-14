@@ -17,6 +17,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_university_image
 
 @Composable
 fun UniversityHeroHeader(
@@ -32,7 +35,7 @@ fun UniversityHeroHeader(
         // ── Layer 1: University photo ──
         AsyncImage(
             model = imageUrl,
-            contentDescription = "University Image",
+            contentDescription = stringResource(Res.string.cd_university_image),
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )

@@ -49,6 +49,7 @@ import org.getscol.gscol.navigation.Route
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_back
 import scol.composeapp.generated.resources.enter_phone_text
 import scol.composeapp.generated.resources.enter_phone_to_verify
 import scol.composeapp.generated.resources.forget_password
@@ -104,7 +105,7 @@ fun ForgotPasswordScreen(
                     IconButton(onClick = {navigator.navigateAuthScreenBack(Route.ForgotPassword)}) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(Res.string.cd_back)
                         )
                     }
                 },

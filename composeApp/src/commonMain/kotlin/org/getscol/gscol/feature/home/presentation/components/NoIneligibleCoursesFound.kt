@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import org.getscol.gscol.theme.appColors
 import org.jetbrains.compose.resources.stringResource
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.fully_eligible
 import scol.composeapp.generated.resources.no_ineligible_courses
 
 @Composable
@@ -85,7 +86,7 @@ fun NoIneligibleCoursesFound() {
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "You're fully eligible!",
+                text = stringResource(Res.string.fully_eligible),
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 color = Color(0xFF1A1A1A),

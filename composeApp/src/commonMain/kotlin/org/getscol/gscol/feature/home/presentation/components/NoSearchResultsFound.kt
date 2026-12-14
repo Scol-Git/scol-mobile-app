@@ -28,6 +28,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.back_to_search
+import scol.composeapp.generated.resources.no_results_found
 import scol.composeapp.generated.resources.no_search_results_found
 
 @Composable
@@ -66,7 +68,7 @@ fun NoSearchResultsFound(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "No results found",
+                text = stringResource(Res.string.no_results_found),
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 color = Color(0xFF1A1A1A),
@@ -96,7 +98,7 @@ fun NoSearchResultsFound(
                 )
             ) {
                 Text(
-                    text = "Back to Search",
+                    text = stringResource(Res.string.back_to_search),
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp,
                     color = Color.White

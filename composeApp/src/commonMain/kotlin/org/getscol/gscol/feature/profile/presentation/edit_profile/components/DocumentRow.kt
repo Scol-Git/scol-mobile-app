@@ -29,6 +29,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.feature.profile.domain.model.DocumentStatus
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.opening
+import scol.composeapp.generated.resources.rejected
+import scol.composeapp.generated.resources.retry
+import scol.composeapp.generated.resources.reupload
+import scol.composeapp.generated.resources.uploaded
+import scol.composeapp.generated.resources.verified
+import scol.composeapp.generated.resources.view
 
 @Composable
 fun DocumentRow(
@@ -113,10 +122,10 @@ private fun ActionButton(
     val isRejected = documentStatus == DocumentStatus.Rejected
 
     val (text, action) = when {
-        isRejected -> "Re-upload" to onView
-        isLoading -> "Opening..." to null
-        !errorText.isNullOrBlank() -> "Retry" to onView
-        else -> "View" to onView
+        isRejected -> stringResource(Res.string.reupload) to onView
+        isLoading -> stringResource(Res.string.opening) to null
+        !errorText.isNullOrBlank() -> stringResource(Res.string.retry) to onView
+        else -> stringResource(Res.string.view) to onView
     }
 
     val isEnabled = action != null
@@ -162,9 +171,9 @@ private fun StatusDotLabel(
     modifier: Modifier = Modifier,
 ) {
     val (dotColor, text) = when (status) {
-        DocumentStatus.InProgress -> Color(0xFF3B82F6) to "Uploaded"
-        DocumentStatus.Verified -> Color(0xFF22C55E) to "Verified"
-        DocumentStatus.Rejected -> Color(0xFFEF4444) to "Rejected"
+        DocumentStatus.InProgress -> Color(0xFF3B82F6) to stringResource(Res.string.uploaded)
+        DocumentStatus.Verified -> Color(0xFF22C55E) to stringResource(Res.string.verified)
+        DocumentStatus.Rejected -> Color(0xFFEF4444) to stringResource(Res.string.rejected)
     }
 
     Row(

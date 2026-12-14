@@ -20,11 +20,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.no_data_available
 
 @Composable
 fun EmptyView(
     modifier: Modifier = Modifier,
-    message: String = "No data available",
+    message: String = stringResource(Res.string.no_data_available),
     paddingValues: PaddingValues
 ) {
     Column(

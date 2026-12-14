@@ -32,10 +32,14 @@ import androidx.compose.ui.unit.sp
 import org.getscol.gscol.feature.consultant.domain.model.ConsultantModel
 import org.getscol.gscol.theme.appColors
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.book
+import scol.composeapp.generated.resources.cd_arrow
 import scol.composeapp.generated.resources.fardeen_ishaque
 import scol.composeapp.generated.resources.raihan_ul_islam
 import scol.composeapp.generated.resources.shafayat_jamil
+import scol.composeapp.generated.resources.view_profile
 
 @Composable
 fun ConsultantCard(
@@ -64,7 +68,7 @@ fun ConsultantCard(
             Row(verticalAlignment = Alignment.Top) {
                 Image(
                     painter = imageResource,
-                    contentDescription = "Arrow",
+                    contentDescription = stringResource(Res.string.cd_arrow),
                     modifier = Modifier.size(100.dp)
                 )
 
@@ -135,7 +139,7 @@ fun ConsultantCard(
                         )
                     )
                 ) {
-                    Text("View Profile", fontSize = 14.sp, color = appColors().customPrimary)
+                    Text(stringResource(Res.string.view_profile), fontSize = 14.sp, color = appColors().customPrimary)
                 }
                 Button(
                     onClick = onBookSession,
@@ -143,7 +147,7 @@ fun ConsultantCard(
                     shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = appColors().customPrimary)
                 ) {
-                    Text("Book", fontSize = 14.sp, color = Color.White)
+                    Text(stringResource(Res.string.book), fontSize = 14.sp, color = Color.White)
                 }
             }
         }

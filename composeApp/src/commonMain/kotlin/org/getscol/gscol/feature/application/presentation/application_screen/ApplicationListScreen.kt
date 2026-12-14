@@ -19,7 +19,11 @@ import org.getscol.gscol.feature.application.presentation.components.Application
 import org.getscol.gscol.feature.application.presentation.components.ApplicationRowItemShimmer
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.applications
+import scol.composeapp.generated.resources.no_active_applications
 
 @Composable
 fun ApplicationListScreenRoute(
@@ -39,7 +43,7 @@ fun ApplicationListScreenRoute(
     }
 
     BaseScreen(
-        title = "Applications",
+        title = stringResource(Res.string.applications),
         isTopLevelScreen = true,
         showBackButton = false,
         onBackPress = { navigator.navigateBack() }) {
@@ -66,7 +70,7 @@ fun ApplicationTrackerContent(
 ) {
 
     if (isEmpty) {
-        EmptyView(message = "You have no active university applications.", paddingValues = PaddingValues())
+        EmptyView(message = stringResource(Res.string.no_active_applications), paddingValues = PaddingValues())
         return
     }
 

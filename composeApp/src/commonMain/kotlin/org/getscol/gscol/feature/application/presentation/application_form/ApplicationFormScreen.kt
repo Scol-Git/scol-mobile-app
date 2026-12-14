@@ -32,8 +32,16 @@ import org.getscol.gscol.feature.application.presentation.components.FormField
 import org.getscol.gscol.feature.course_details.domain.model.CourseDetails
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.applications_form
+import scol.composeapp.generated.resources.create_application
+import scol.composeapp.generated.resources.intake
+import scol.composeapp.generated.resources.program
+import scol.composeapp.generated.resources.select_intake
+import scol.composeapp.generated.resources.university
 
 
 @Composable
@@ -58,7 +66,7 @@ fun ApplicationFormScreenRoute(
 
 
     BaseScreen(
-        title = "Applications Form",
+        title = stringResource(Res.string.applications_form),
         showLoader = state.isLoading,
         onBackPress = { navigator.navigateBack() }) {
         AddApplicationContent(state, action)
@@ -95,27 +103,27 @@ fun AddApplicationContent(
     ) {
         // University
         FormField(
-            label = "University",
+            label = stringResource(Res.string.university),
             value = state?.universityName.orEmpty(),
         )
 
         // Program
         FormField(
-            label = "Program",
+            label = stringResource(Res.string.program),
             value = state?.courseName.orEmpty(),
         )
 
         // Intake
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                text = "Intake",
+                text = stringResource(Res.string.intake),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Normal,
                 color = Color(0xFF666666),
             )
             MaterialDropdown(
                 selectedValue = state?.selectedIntake.orEmpty(),
-                placeholder = "Select Intake",
+                placeholder = stringResource(Res.string.select_intake),
                 options = state?.intakes?.map { DropDownUiModel(itemName = it) }.orEmpty(),
                 expanded = intakeExpanded,
                 onExpandedChange = { intakeExpanded = it },
@@ -133,7 +141,7 @@ fun AddApplicationContent(
         // Submit button
         PrimaryButton(
             enabled = state?.enableCreateBtn.orFalse(),
-            text = "Create Application",
+            text = stringResource(Res.string.create_application),
             onClick = { action(ApplicationFormScreenAction.OnCreateApplication)},
             modifier = Modifier.padding(bottom = 10.dp),
         )

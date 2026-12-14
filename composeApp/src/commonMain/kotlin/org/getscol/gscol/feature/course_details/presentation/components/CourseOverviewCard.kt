@@ -34,6 +34,10 @@ import org.getscol.gscol.core.presentation.components.PillTag
 import org.getscol.gscol.feature.course_details.domain.model.CourseRanking
 import org.getscol.gscol.feature.course_details.domain.model.CourseTag
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_ranking_info
+import scol.composeapp.generated.resources.cd_university_logo
 
 @Composable
 fun CourseOverviewCard(
@@ -96,7 +100,7 @@ fun CourseOverviewCard(
                 ) {
                     AsyncImage(
                         model = universityLogoUrl,
-                        contentDescription = "University logo",
+                        contentDescription = stringResource(Res.string.cd_university_logo),
                         modifier = Modifier.size(56.dp),
                         contentScale = ContentScale.Fit,
                     )
@@ -130,7 +134,7 @@ fun CourseOverviewCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Info,
-                                contentDescription = "Ranking info",
+                                contentDescription = stringResource(Res.string.cd_ranking_info),
                                 modifier = Modifier.size(16.dp),
                                 tint = colors.customPrimary,
                             )

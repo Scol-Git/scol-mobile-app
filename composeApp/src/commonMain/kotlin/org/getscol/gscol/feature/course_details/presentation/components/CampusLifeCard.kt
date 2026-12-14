@@ -27,6 +27,10 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import org.getscol.gscol.feature.course_details.domain.model.CampusLifeItem
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_campus_life_video
+import scol.composeapp.generated.resources.cd_play
 
 @Composable
 fun CampusLifeCard(
@@ -65,7 +69,7 @@ fun CampusLifeCard(
             if (thumbnail != null) {
                 AsyncImage(
                     model = thumbnail,
-                    contentDescription = item.title.ifBlank { "Campus life video" },
+                    contentDescription = item.title.ifBlank { stringResource(Res.string.cd_campus_life_video) },
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,
                 )
@@ -90,7 +94,7 @@ fun CampusLifeCard(
             if (item.isVideo) {
                 Icon(
                     imageVector = Icons.Default.PlayArrow,
-                    contentDescription = "Play",
+                    contentDescription = stringResource(Res.string.cd_play),
                     modifier = Modifier.align(Alignment.Center),
                     tint = Color.White,
                 )

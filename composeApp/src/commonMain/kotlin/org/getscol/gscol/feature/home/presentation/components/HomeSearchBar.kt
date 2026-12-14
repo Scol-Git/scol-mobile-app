@@ -21,6 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.search_hint
 
 
 @Composable
@@ -61,7 +64,7 @@ fun HomeSearchBar(
 
 
         Text(
-            "Search country, course, intake",
+            stringResource(Res.string.search_hint),
             fontSize = 11.sp,
             color = colors.customInfo,
             modifier = Modifier.weight(1f),

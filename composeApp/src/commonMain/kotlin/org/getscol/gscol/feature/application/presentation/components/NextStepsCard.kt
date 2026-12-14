@@ -21,6 +21,12 @@ import androidx.compose.ui.unit.sp
 import org.getscol.gscol.feature.application.presentation.application_status_tracker.ColorNextStepsBg
 import org.getscol.gscol.feature.application.presentation.application_status_tracker.ColorTextPrimary
 import org.getscol.gscol.feature.application.presentation.application_status_tracker.ColorTextSub
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.next_steps
+import scol.composeapp.generated.resources.next_steps_message_end
+import scol.composeapp.generated.resources.next_steps_message_start
+import scol.composeapp.generated.resources.next_steps_stage
 
 
 @Composable
@@ -33,7 +39,7 @@ fun NextStepsCard(text: String?) {
             .padding(16.dp)
     ) {
         Text(
-            text = "Next Steps",
+            text = stringResource(Res.string.next_steps),
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
             color = ColorTextPrimary
@@ -41,11 +47,11 @@ fun NextStepsCard(text: String?) {
         Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = buildAnnotatedString {
-                append("Please prepare for your upcoming ")
+                append(stringResource(Res.string.next_steps_message_start))
                 withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = Color(0xFF8B3838))) {
-                    append(text.orEmpty() + " stage")
+                    append(stringResource(Res.string.next_steps_stage, text.orEmpty()))
                 }
-                append(". Ensure that you have gathered all the necessary documentation. We wish you the best of luck!")
+                append(stringResource(Res.string.next_steps_message_end))
             },
             fontSize = 14.sp,
             fontWeight = FontWeight.Normal,

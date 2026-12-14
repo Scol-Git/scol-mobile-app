@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import org.getscol.gscol.navigation.TopLevelDestination
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
 
 object ScolBottomBarDefaults {
     /** Room a scrollable screen must leave at its bottom so the floating bar never covers the last item. */
@@ -111,7 +112,7 @@ fun ScolBottomBar(
                 ) {
                     AsyncImage(
                         model = destination.getIconUri(),
-                        contentDescription = destination.label,
+                        contentDescription = stringResource(destination.label),
                         modifier = Modifier.size(24.dp),
                         colorFilter = ColorFilter.tint(
                             if (isSelected) appColors().customPrimary else unselectedColor
@@ -119,7 +120,7 @@ fun ScolBottomBar(
                     )
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text = destination.label,
+                        text = stringResource(destination.label),
                         fontSize = 11.sp,
                         color = if (isSelected) appColors().customPrimary else unselectedColor
                     )

@@ -47,7 +47,14 @@ import androidx.compose.ui.unit.sp
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.advance_search
+import scol.composeapp.generated.resources.cd_back
+import scol.composeapp.generated.resources.cd_remove
+import scol.composeapp.generated.resources.recent_searches
+import scol.composeapp.generated.resources.search_hint
 
 @Composable
 fun SearchScreenRoot(
@@ -104,7 +111,7 @@ fun SearchScreen(
             IconButton(onClick = { navigator.navigateBack() }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back"
+                    contentDescription = stringResource(Res.string.cd_back)
                 )
             }
             SearchBar(
@@ -130,7 +137,7 @@ fun SearchScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    "Recent Searches",
+                    stringResource(Res.string.recent_searches),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                     color = colors.customPrimaryText
@@ -147,7 +154,7 @@ fun SearchScreen(
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
                 ) {
                     Text(
-                        "Advance Search",
+                        stringResource(Res.string.advance_search),
                         style = MaterialTheme.typography.labelMedium,
                         color = colors.customPrimary,
                     )
@@ -211,7 +218,7 @@ private fun SearchBar(
             decorationBox = { innerTextField ->
                 if (query.isEmpty()) {
                     Text(
-                        "Search country, course, intake",
+                        stringResource(Res.string.search_hint),
                         fontSize = 13.sp,
                         color = colors.customInfo
                     )
@@ -266,7 +273,7 @@ fun RecentSearchItem(
         ) {
             Icon(
                 Icons.Default.Close,
-                contentDescription = "Remove",
+                contentDescription = stringResource(Res.string.cd_remove),
                 tint = colors.customPrimary,
                 modifier = Modifier.size(18.dp)
             )

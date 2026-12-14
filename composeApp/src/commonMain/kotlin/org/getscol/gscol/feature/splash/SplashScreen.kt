@@ -19,6 +19,7 @@ import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_logo
 import scol.composeapp.generated.resources.scol_text_logo
 import scol.composeapp.generated.resources.go_beyond
 
@@ -41,7 +42,7 @@ fun SplashScreen(
     ) {
         Image(
             painter = painterResource(Res.drawable.scol_text_logo),
-            contentDescription = "Logo",
+            contentDescription = stringResource(Res.string.cd_logo),
             modifier = Modifier.height(90.dp)
         )
         Spacer(modifier = Modifier.height(16.dp))

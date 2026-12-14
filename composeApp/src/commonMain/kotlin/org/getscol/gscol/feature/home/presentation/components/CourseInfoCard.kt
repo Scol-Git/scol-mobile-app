@@ -41,9 +41,20 @@ import androidx.compose.ui.unit.sp
 import org.getscol.gscol.core.presentation.components.ShimmerAsyncImage
 import org.getscol.gscol.feature.home.presentation.HomeAction
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.apply_now
+import scol.composeapp.generated.resources.cd_course_image
+import scol.composeapp.generated.resources.cd_favorite
+import scol.composeapp.generated.resources.cd_university_logo
+import scol.composeapp.generated.resources.duration
 import scol.composeapp.generated.resources.duration_icon
+import scol.composeapp.generated.resources.ielts_score_required
+import scol.composeapp.generated.resources.initial_deposit
+import scol.composeapp.generated.resources.intake
 import scol.composeapp.generated.resources.intake_icon
+import scol.composeapp.generated.resources.scholarship
+import scol.composeapp.generated.resources.tuition
 import scol.composeapp.generated.resources.tution_fee_icon
 
 private val DIVIDER_COLOR_CARD = Color(0xFFF0F0F0)
@@ -106,7 +117,7 @@ fun CourseInfoCard(
             ) {
                 ShimmerAsyncImage(
                     model = universityLogo,
-                    contentDescription = "University Logo",
+                    contentDescription = stringResource(Res.string.cd_university_logo),
                     modifier = Modifier.size(48.dp)
                         .clip(CircleShape)
                         .background(colors.customBackground),
@@ -140,7 +151,7 @@ fun CourseInfoCard(
             ) {
                 ShimmerAsyncImage(
                     model = backgroundImage,
-                    contentDescription = "Course Image",
+                    contentDescription = stringResource(Res.string.cd_course_image),
                     modifier = Modifier.fillMaxSize()
                         .background(colors.customBackground),
                     contentScale = ContentScale.FillBounds,
@@ -154,7 +165,7 @@ fun CourseInfoCard(
                 ) {
                     Icon(
                         imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                        contentDescription = "Favorite",
+                        contentDescription = stringResource(Res.string.cd_favorite),
                         tint = if (isFavorite) FAVORITE_TINT_FAVORITED else FAVORITE_TINT_UNFAVORITED
                     )
                 }
@@ -172,19 +183,19 @@ fun CourseInfoCard(
                 InfoChip(
                     modifier = Modifier.weight(1f),
                     iconPath = Res.drawable.intake_icon,
-                    title = "Intake",
+                    title = stringResource(Res.string.intake),
                     text = intake,
                 )
                 InfoChip(
                     modifier = Modifier.weight(1f),
                     iconPath = Res.drawable.tution_fee_icon,
-                    title = "Tuition",
+                    title = stringResource(Res.string.tuition),
                     text = tuitionFees,
                 )
                 InfoChip(
                     modifier = Modifier.weight(1f),
                     iconPath = Res.drawable.duration_icon,
-                    title = "Duration",
+                    title = stringResource(Res.string.duration),
                     text = duration,
                     backgroundColor = colors.customPrimaryContainer,
                     textColor = colors.customPrimary,
@@ -204,7 +215,7 @@ fun CourseInfoCard(
                 InfoChip(
                     modifier = Modifier.weight(1f),
                     iconPath = Res.drawable.intake_icon,
-                    title = "Scholarship",
+                    title = stringResource(Res.string.scholarship),
                     text = scholarship,
                     backgroundColor = colors.customPrimaryContainer,
                     textColor = colors.customPrimary,
@@ -213,7 +224,7 @@ fun CourseInfoCard(
                 InfoChip(
                     modifier = Modifier.weight(1f),
                     iconPath = Res.drawable.tution_fee_icon,
-                    title = "Initial Deposit",
+                    title = stringResource(Res.string.initial_deposit),
                     text = initialDeposit,
                 )
             }
@@ -237,7 +248,7 @@ fun CourseInfoCard(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "IELTS Score required: ",
+                        text = stringResource(Res.string.ielts_score_required),
                         fontSize = 12.sp,
                         color = colors.customPrimary,
                     )
@@ -256,7 +267,7 @@ fun CourseInfoCard(
                     contentPadding = BUTTON_CONTENT_PADDING
                 ) {
                     Text(
-                        text = "Apply Now",
+                        text = stringResource(Res.string.apply_now),
                         color = colors.customPrimary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold

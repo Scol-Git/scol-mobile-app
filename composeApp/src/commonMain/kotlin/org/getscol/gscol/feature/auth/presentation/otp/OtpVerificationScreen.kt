@@ -56,7 +56,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_back
+import scol.composeapp.generated.resources.code_expires_in
+import scol.composeapp.generated.resources.didnt_receive_code
+import scol.composeapp.generated.resources.enter_verification_code
+import scol.composeapp.generated.resources.otp_sent_message
+import scol.composeapp.generated.resources.verification
+import scol.composeapp.generated.resources.verify
 
 @Composable
 fun OtpVerificationScreenRoot(
@@ -102,7 +111,7 @@ fun OtpVerificationScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Verification",
+                        text = stringResource(Res.string.verification),
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = TextAlign.Left,
                         fontWeight = FontWeight.SemiBold
@@ -112,7 +121,7 @@ fun OtpVerificationScreen(
                     IconButton(onClick = { navigator.navigateAuthScreenBack(Route.OtpVerification()) }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(Res.string.cd_back)
                         )
                     }
                 },
@@ -134,7 +143,7 @@ fun OtpVerificationScreen(
 
             // Title
             Text(
-                text = "Enter Verification Code",
+                text = stringResource(Res.string.enter_verification_code),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black,
@@ -145,7 +154,7 @@ fun OtpVerificationScreen(
 
             // Subtitle
             Text(
-                text = "We sent a 6-digit code to your phone \nnumber.",
+                text = stringResource(Res.string.otp_sent_message),
                 fontSize = 16.sp,
                 color = Color.Gray,
                 textAlign = TextAlign.Center,
@@ -198,7 +207,7 @@ fun OtpVerificationScreen(
                     withStyle(
                         style = SpanStyle(fontWeight = FontWeight.Bold, color = Color(0xFF525252))
                     ) {
-                        append("Code expires in: ")
+                        append(stringResource(Res.string.code_expires_in))
                     }
                     withStyle(
                         style = SpanStyle(
@@ -237,7 +246,7 @@ fun OtpVerificationScreen(
                     )
                 } else {
                     Text(
-                        text = "Verify",
+                        text = stringResource(Res.string.verify),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -248,7 +257,7 @@ fun OtpVerificationScreen(
 
             if(state.isTokenExpired) {
                 Text(
-                    text = "Didn't receive the code?",
+                    text = stringResource(Res.string.didnt_receive_code),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color.Gray,

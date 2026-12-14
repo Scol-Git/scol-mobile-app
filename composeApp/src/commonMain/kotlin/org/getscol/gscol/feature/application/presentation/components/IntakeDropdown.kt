@@ -16,6 +16,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_expand
 
 
 private val PrimaryRed   = Color(0xFFB5292A)
@@ -68,7 +71,7 @@ fun IntakeDropdown(
                 )
                 Icon(
                     imageVector = Icons.Default.KeyboardArrowDown,
-                    contentDescription = "Expand",
+                    contentDescription = stringResource(Res.string.cd_expand),
                     tint = LabelColor,
                     modifier = Modifier.size(20.dp)
                 )

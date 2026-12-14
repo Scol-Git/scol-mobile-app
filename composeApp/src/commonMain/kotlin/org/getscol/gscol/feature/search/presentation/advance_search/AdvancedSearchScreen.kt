@@ -44,10 +44,36 @@ import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
 import org.getscol.gscol.theme.appColors
 import org.getscol.gscol.theme.color.AppColors
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.advanced_filters
+import scol.composeapp.generated.resources.available
+import scol.composeapp.generated.resources.course_hint
+import scol.composeapp.generated.resources.duration
+import scol.composeapp.generated.resources.duration_years_range
+import scol.composeapp.generated.resources.month_apr
+import scol.composeapp.generated.resources.month_aug
+import scol.composeapp.generated.resources.month_dec
+import scol.composeapp.generated.resources.month_feb
+import scol.composeapp.generated.resources.month_jan
+import scol.composeapp.generated.resources.month_jul
+import scol.composeapp.generated.resources.month_jun
+import scol.composeapp.generated.resources.month_mar
+import scol.composeapp.generated.resources.month_may
+import scol.composeapp.generated.resources.month_nov
+import scol.composeapp.generated.resources.month_oct
+import scol.composeapp.generated.resources.month_sep
+import scol.composeapp.generated.resources.not_available
+import scol.composeapp.generated.resources.scholarships
+import scol.composeapp.generated.resources.search
 import scol.composeapp.generated.resources.search_universities
+import scol.composeapp.generated.resources.select_city
+import scol.composeapp.generated.resources.select_country
+import scol.composeapp.generated.resources.start_year_and_month
+import scol.composeapp.generated.resources.tuition_range
+import scol.composeapp.generated.resources.year
 import kotlin.math.roundToInt
 
 private const val TUITION_MAX = 50_000
@@ -60,10 +86,10 @@ private fun formatTuitionRangeLabel(maxUsd: Int): String {
     return "$0K - $maxPart"
 }
 
+@Composable
 private fun formatDurationRangeLabel(maxYears: Int): String {
     val y = maxYears.coerceIn(1, DURATION_YEARS_MAX)
-    val unit = if (y == 1) "year" else "years"
-    return "1 - $y $unit"
+    return pluralStringResource(Res.plurals.duration_years_range, y, y)
 }
 
 @Composable
@@ -118,7 +144,7 @@ fun AdvancedSearchScreen(
             selectedOption = state.selectedCountry,
             options = state.countryOptions,
             onOptionSelected = { onAction(AdvancedSearchAction.CountrySelected(it)) },
-            placeholder = "Select Country",
+            placeholder = stringResource(Res.string.select_country),
             modifier = Modifier.fillMaxWidth(),
             leadingIcon = Icons.Default.Flag
         )
@@ -127,7 +153,7 @@ fun AdvancedSearchScreen(
             selectedOption = state.selectedCity,
             options = state.cityOptions,
             onOptionSelected = { onAction(AdvancedSearchAction.CitySelected(it)) },
-            placeholder = "Select City",
+            placeholder = stringResource(Res.string.select_city),
             modifier = Modifier.fillMaxWidth(),
             leadingIcon = Icons.Default.LocationCity
         )
@@ -136,7 +162,7 @@ fun AdvancedSearchScreen(
             selectedOption = state.selectedCourse,
             options = state.courseOptions,
             onOptionSelected = { onAction(AdvancedSearchAction.CourseSelected(it)) },
-            placeholder = "Course (e.g. Computer Science)",
+            placeholder = stringResource(Res.string.course_hint),
             modifier = Modifier.fillMaxWidth(),
             leadingIcon = Icons.Default.CalendarMonth
         )
@@ -147,7 +173,7 @@ fun AdvancedSearchScreen(
             horizontalArrangement = Arrangement.spacedBy(40.dp)
         ) {
             Text(
-                "Start year & month",
+                stringResource(Res.string.start_year_and_month),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = colors.customPrimaryText
@@ -170,7 +196,7 @@ fun AdvancedSearchScreen(
                         )
                     )
                 },
-                placeholder = "Year",
+                placeholder = stringResource(Res.string.year),
                 leadingIcon = Icons.Default.CalendarMonth
             )
         }
@@ -180,12 +206,12 @@ fun AdvancedSearchScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             listOf(
-                1 to "Jan",
-                2 to "Feb",
-                3 to "Mar",
-                4 to "Apr",
-                5 to "May",
-                6 to "Jun"
+                1 to stringResource(Res.string.month_jan),
+                2 to stringResource(Res.string.month_feb),
+                3 to stringResource(Res.string.month_mar),
+                4 to stringResource(Res.string.month_apr),
+                5 to stringResource(Res.string.month_may),
+                6 to stringResource(Res.string.month_jun)
             ).forEach { (month, label) ->
                 IntakeMonthChip(
                     label = label,
@@ -202,12 +228,12 @@ fun AdvancedSearchScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             listOf(
-                7 to "Jul",
-                8 to "Aug",
-                9 to "Sep",
-                10 to "Oct",
-                11 to "Nov",
-                12 to "Dec"
+                7 to stringResource(Res.string.month_jul),
+                8 to stringResource(Res.string.month_aug),
+                9 to stringResource(Res.string.month_sep),
+                10 to stringResource(Res.string.month_oct),
+                11 to stringResource(Res.string.month_nov),
+                12 to stringResource(Res.string.month_dec)
             ).forEach { (month, label) ->
                 IntakeMonthChip(
                     label = label,
@@ -220,7 +246,7 @@ fun AdvancedSearchScreen(
         }
         Spacer(modifier = Modifier.height(24.dp))
         Text(
-            "Advanced Filters",
+            stringResource(Res.string.advanced_filters),
             style = MaterialTheme.typography.titleMedium,
             color = colors.customPrimaryText
         )
@@ -231,7 +257,7 @@ fun AdvancedSearchScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                "Tuition Range",
+                stringResource(Res.string.tuition_range),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
                 color = colors.customPrimaryText
@@ -279,7 +305,7 @@ fun AdvancedSearchScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                "Duration",
+                stringResource(Res.string.duration),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
                 color = colors.customPrimaryText
@@ -328,7 +354,7 @@ fun AdvancedSearchScreen(
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            "Scholarships",
+            stringResource(Res.string.scholarships),
             style = MaterialTheme.typography.bodyMedium,
             color = colors.customPrimaryText
         )
@@ -351,7 +377,7 @@ fun AdvancedSearchScreen(
                 colors = buttonDefaultsForFilter(state.scholarshipFilter == true, colors)
             ) {
                 Text(
-                    "Available",
+                    stringResource(Res.string.available),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     color = if (state.scholarshipFilter == true) colors.customBackground else colors.customPrimaryText
@@ -371,7 +397,7 @@ fun AdvancedSearchScreen(
                 colors = buttonDefaultsForFilter(state.scholarshipFilter == false, colors)
             ) {
                 Text(
-                    "Not Available", fontSize = 16.sp,
+                    stringResource(Res.string.not_available), fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     color = if (state.scholarshipFilter == false) colors.customBackground else colors.customPrimaryText
                 )
@@ -388,7 +414,7 @@ fun AdvancedSearchScreen(
             contentPadding = PaddingValues(vertical = 16.dp),
         ) {
             Text(
-                "Search",
+                stringResource(Res.string.search),
                 color = Color.White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold

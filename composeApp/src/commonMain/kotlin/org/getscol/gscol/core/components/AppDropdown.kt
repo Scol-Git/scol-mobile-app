@@ -29,6 +29,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.theme.appColors
 import org.getscol.gscol.theme.color.AppColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_expand
 
 data class DropdownOption(
     val id: String,
@@ -98,7 +101,7 @@ fun AppDropdown(
             }
             Icon(
                 imageVector = Icons.Default.KeyboardArrowDown,
-                contentDescription = "Expand",
+                contentDescription = stringResource(Res.string.cd_expand),
                 tint = Color.Gray
             )
         }

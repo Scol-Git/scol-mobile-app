@@ -46,6 +46,9 @@ import org.getscol.gscol.navigation.TabReselectBus
 import org.getscol.gscol.navigation.TopLevelDestination
 import org.getscol.gscol.navigation.rememberNavigator
 import org.getscol.scol_chuker.ui.overlay.CmpChuckerOverlay
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.account_deleted
 import kotlin.time.Duration.Companion.milliseconds
 
 /** Scroll deltas below this are ignored so the bar does not flicker on tiny moves. */
@@ -94,7 +97,7 @@ fun ScolApp(
             showBottomSheet = true,
             onDismiss = { accountDeletedMessage = null },
             isSuccess = true,
-            title = "Account Deleted",
+            title = stringResource(Res.string.account_deleted),
             message = message
         )
     }

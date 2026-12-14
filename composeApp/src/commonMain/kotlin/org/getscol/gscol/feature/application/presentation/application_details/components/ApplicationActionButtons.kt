@@ -15,6 +15,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.track_application
+import scol.composeapp.generated.resources.withdraw
 
 
 @Composable
@@ -40,7 +44,7 @@ fun ApplicationActionButtons(
             elevation = ButtonDefaults.buttonElevation(0.dp)
         ) {
             Text(
-                text = "Withdraw",
+                text = stringResource(Res.string.withdraw),
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(
@@ -64,7 +68,7 @@ fun ApplicationActionButtons(
             elevation = ButtonDefaults.buttonElevation(0.dp)
         ) {
             Text(
-                text = "Track Application",
+                text = stringResource(Res.string.track_application),
                 maxLines = 1,
                 fontWeight = FontWeight.Bold,
                 autoSize = TextAutoSize.StepBased(

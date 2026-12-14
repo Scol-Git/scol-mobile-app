@@ -25,6 +25,9 @@ import org.getscol.gscol.feature.home.presentation.components.heroImageForCard
 import org.getscol.gscol.feature.home.presentation.components.universityLogoForCard
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.failed_to_load
 
 // Memoize the divider color to avoid recreation on every frame
 private val DIVIDER_COLOR = Color(0xFFE8E8E8)
@@ -66,7 +69,7 @@ fun CourseItemView(
 
         refreshState is LoadState.Error -> {
             FullScreenError(
-                message = refreshState.error.message ?: "Failed to load",
+                message = refreshState.error.message ?: stringResource(Res.string.failed_to_load),
                 onRetry = { courses.retry() }
             )
         }

@@ -55,6 +55,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import scol.composeapp.generated.resources.Res
 import scol.composeapp.generated.resources.already_have_account
+import scol.composeapp.generated.resources.cd_back
 import scol.composeapp.generated.resources.confirmed_password_text
 import scol.composeapp.generated.resources.create_account
 import scol.composeapp.generated.resources.create_new_account
@@ -122,7 +123,7 @@ fun RegistrationScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(Res.string.cd_back)
                         )
                     }
                 }

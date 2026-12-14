@@ -12,7 +12,10 @@ import org.getscol.gscol.core.presentation.course.CourseListShimmer
 import org.getscol.gscol.core.presentation.course.FullScreenError
 import org.getscol.gscol.feature.compare.presentation.components.WishlistEmptyState
 import org.getscol.gscol.navigation.Navigator
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.wishlist
 
 @Composable
 fun FavouriteScreenRoot(navigator: Navigator) {
@@ -27,7 +30,7 @@ fun FavouriteScreenRoot(navigator: Navigator) {
     val initialOrMutationLoader = wishlistOverlayBusy
 
     BaseScreen(
-        title = "Wishlist",
+        title = stringResource(Res.string.wishlist),
         onBackPress = navigator::navigateBack,
         showLoader = initialOrMutationLoader
     ) { paddingValues ->

@@ -27,7 +27,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.close
 
 @Preview
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,7 +39,7 @@ fun ErrorMsgBottomSheet(
     showBottomSheet: Boolean = false,
     onDismiss: () -> Unit,
     message: String,
-    closeButtonText: String = "Close"
+    closeButtonText: String = stringResource(Res.string.close)
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()

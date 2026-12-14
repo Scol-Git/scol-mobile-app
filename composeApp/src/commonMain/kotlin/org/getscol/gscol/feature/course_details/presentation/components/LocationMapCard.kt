@@ -21,7 +21,11 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import org.getscol.gscol.theme.appColors
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_map_placeholder
+import scol.composeapp.generated.resources.cd_map_preview
+import scol.composeapp.generated.resources.location
 import scol.composeapp.generated.resources.map_placeholder
 
 @Composable
@@ -51,7 +55,7 @@ fun LocationMapCard(
             if (!mapImageUrl.isNullOrBlank()) {
                 AsyncImage(
                     model = mapImageUrl,
-                    contentDescription = "Map preview",
+                    contentDescription = stringResource(Res.string.cd_map_preview),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,
                 )
@@ -59,13 +63,13 @@ fun LocationMapCard(
             if (mapImageUrl.isNullOrBlank()) {
                 Image(
                     painter = painterResource(Res.drawable.map_placeholder),
-                    contentDescription = "Map placeholder",
+                    contentDescription = stringResource(Res.string.cd_map_placeholder),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,
                 )
                 Icon(
                     imageVector = Icons.Default.LocationOn,
-                    contentDescription = "Location",
+                    contentDescription = stringResource(Res.string.location),
                     modifier = Modifier.size(48.dp),
                     tint = colors.customPrimary,
                 )

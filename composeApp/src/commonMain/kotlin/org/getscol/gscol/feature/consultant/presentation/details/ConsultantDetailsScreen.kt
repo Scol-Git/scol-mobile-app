@@ -77,13 +77,34 @@ import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.theme.ScolTheme
 import org.getscol.gscol.theme.appColors
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import scol.composeapp.generated.resources.book
+import scol.composeapp.generated.resources.call
+import scol.composeapp.generated.resources.email
+import scol.composeapp.generated.resources.email_header
+import scol.composeapp.generated.resources.office_hours_header
+import scol.composeapp.generated.resources.phone_header
+import scol.composeapp.generated.resources.show_less
+import scol.composeapp.generated.resources.unavailable
 import kotlin.time.ExperimentalTime
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.about_header
+import scol.composeapp.generated.resources.available_now
+import scol.composeapp.generated.resources.cd_photo_of
+import scol.composeapp.generated.resources.certificate_id_header
+import scol.composeapp.generated.resources.certification_header
+import scol.composeapp.generated.resources.certified_role
+import scol.composeapp.generated.resources.consultant_profile
+import scol.composeapp.generated.resources.contact_header
 import scol.composeapp.generated.resources.fardeen_ishaque
+import scol.composeapp.generated.resources.issued_header
+import scol.composeapp.generated.resources.issuer_certified
 import scol.composeapp.generated.resources.raihan_ul_islam
+import scol.composeapp.generated.resources.read_more_inline
+import scol.composeapp.generated.resources.role_header
 import scol.composeapp.generated.resources.shafayat_jamil
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -122,7 +143,7 @@ fun ConsultantDetailsScreen(
     val colors = appColors()
     val uriHandler = LocalUriHandler.current
     BaseScreen(
-        title = "Consultant Profile",
+        title = stringResource(Res.string.consultant_profile),
         bgColorContent = colors.customSurface,
         onBackPress = onBack,
         showLoader = state.isLoading,
@@ -182,7 +203,7 @@ fun ConsultantDetailsScreen(
             Spacer(modifier = Modifier.height(20.dp))
 
             // ── Certification ─────────────────────────────────────────────────
-            ProfileSectionHeader("CERTIFICATION")
+            ProfileSectionHeader(stringResource(Res.string.certification_header))
             Spacer(modifier = Modifier.height(8.dp))
 
             Card(
@@ -219,7 +240,7 @@ fun ConsultantDetailsScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
                             Column {
                                 Text(
-                                    text = "ISSUED",
+                                    text = stringResource(Res.string.issued_header),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = colors.customInfo,
@@ -234,14 +255,14 @@ fun ConsultantDetailsScreen(
                             }
                             Column {
                                 Text(
-                                    text = "ROLE",
+                                    text = stringResource(Res.string.role_header),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = colors.customInfo,
                                     letterSpacing = 0.8.sp
                                 )
                                 Text(
-                                    text = "Certified ${consultant.certification.role}",
+                                    text = stringResource(Res.string.certified_role, consultant.certification.role),
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = colors.customPrimaryText
@@ -250,7 +271,7 @@ fun ConsultantDetailsScreen(
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "CERTIFICATE ID",
+                            text = stringResource(Res.string.certificate_id_header),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Medium,
                             color = colors.customInfo,
@@ -276,26 +297,26 @@ fun ConsultantDetailsScreen(
             Spacer(modifier = Modifier.height(20.dp))
 
             // ── Contact ───────────────────────────────────────────────────────
-            ProfileSectionHeader("CONTACT")
+            ProfileSectionHeader(stringResource(Res.string.contact_header))
             Spacer(modifier = Modifier.height(8.dp))
 
             ContactRow(
                 icon = Icons.Default.Phone,
-                label = "PHONE",
+                label = stringResource(Res.string.phone_header),
                 value = consultant.phone,
                 onClick = onCall,
             )
             Spacer(modifier = Modifier.height(8.dp))
             ContactRow(
                 icon = Icons.Default.Email,
-                label = "EMAIL",
+                label = stringResource(Res.string.email_header),
                 value = consultant.email,
                 onClick = onEmail,
             )
             Spacer(modifier = Modifier.height(8.dp))
             ContactRow(
                 icon = Icons.Default.Schedule,
-                label = "OFFICE HOURS",
+                label = stringResource(Res.string.office_hours_header),
                 value = consultant.officeHours.label,
                 onClick = null,
             )
@@ -414,7 +435,7 @@ private fun ConsultantIdentityCard(
                     )
                     Spacer(modifier = Modifier.width(5.dp))
                     Text(
-                        text = "${consultant.certification.issuedBy} Certified",
+                        text = stringResource(Res.string.issuer_certified, consultant.certification.issuedBy),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.customSuccess
@@ -450,19 +471,19 @@ private fun ConsultantQuickActions(
     ) {
         QuickAction(
             icon = Icons.Default.Phone,
-            label = "Call",
+            label = stringResource(Res.string.call),
             onClick = onCall,
             modifier = Modifier.weight(1f),
         )
         QuickAction(
             icon = Icons.Default.Email,
-            label = "Email",
+            label = stringResource(Res.string.email),
             onClick = onEmail,
             modifier = Modifier.weight(1f),
         )
         QuickAction(
             icon = Icons.Default.CalendarMonth,
-            label = "Book",
+            label = stringResource(Res.string.book),
             onClick = onBookSession,
             modifier = Modifier.weight(1.4f),
             isPrimary = true,
@@ -600,7 +621,7 @@ private fun AnimatedConsultantAvatar(image: Painter, name: String, isAvailable: 
         ) {
             Image(
                 painter = image,
-                contentDescription = "Photo of $name",
+                contentDescription = stringResource(Res.string.cd_photo_of, name),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(108.dp)
@@ -629,7 +650,7 @@ private fun AnimatedConsultantAvatar(image: Painter, name: String, isAvailable: 
                 )
                 Spacer(modifier = Modifier.width(5.dp))
                 Text(
-                    text = if (isAvailable) "Available now" else "Unavailable",
+                    text = if (isAvailable) stringResource(Res.string.available_now) else stringResource(Res.string.unavailable),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = statusColor,
@@ -648,7 +669,7 @@ private fun ConsultantAboutSection(bio: String, progress: Float) {
     val isCollapsible = bio.length > AboutCollapseThreshold
 
     Column(modifier = Modifier.fillMaxWidth().entrance(progress)) {
-        ProfileSectionHeader("ABOUT")
+        ProfileSectionHeader(stringResource(Res.string.about_header))
         Spacer(modifier = Modifier.height(8.dp))
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -668,7 +689,7 @@ private fun ConsultantAboutSection(bio: String, progress: Float) {
                 if (isCollapsible) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = if (expanded) "Show less" else "Read more",
+                        text = if (expanded) stringResource(Res.string.show_less) else stringResource(Res.string.read_more_inline),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = colors.customPrimary,

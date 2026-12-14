@@ -36,10 +36,14 @@ import org.getscol.gscol.feature.application.presentation.label
 import org.getscol.gscol.feature.application.presentation.labelColor
 import org.getscol.gscol.feature.application.presentation.progressStateIcon
 import org.getscol.gscol.navigation.Navigator
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.application_tracker
+import scol.composeapp.generated.resources.cd_complete_stage
+import scol.composeapp.generated.resources.to_be_complete
 
 
 val GreenCompleted = Color(0xFF2E7D32)
@@ -69,7 +73,7 @@ fun ApplicationStatusScreenRoute(
     val state by viewmodel.applicationState.collectAsState()
 
     BaseScreen(
-        title = "Application Tracker",
+        title = stringResource(Res.string.application_tracker),
         showLoader = state?.isLoading,
         onBackPress = { navigator.navigateBack() }) { paddingValues ->
         ApplicationStatusScreen(paddingValues, state)
@@ -128,7 +132,7 @@ private fun ApplicationStepItem(progressItems: ProgressItems) {
     ) {
         AsyncImage(
             model = Res.getUri(progressItems.state?.progressStateIcon() ?: "files/ic_upcoming.svg"),
-            contentDescription = "complete stage",
+            contentDescription = stringResource(Res.string.cd_complete_stage),
             modifier = Modifier.size(32.dp),
         )
 
@@ -143,7 +147,7 @@ private fun ApplicationStepItem(progressItems: ProgressItems) {
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = progressItems.state?.label() ?: "To be complete",
+                text = progressItems.state?.label() ?: stringResource(Res.string.to_be_complete),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
                 color = progressItems.state?.labelColor() ?: ColorPending

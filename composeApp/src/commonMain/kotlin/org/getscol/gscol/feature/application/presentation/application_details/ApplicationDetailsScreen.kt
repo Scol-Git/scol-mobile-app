@@ -40,9 +40,12 @@ import org.getscol.gscol.feature.application.presentation.components.WithdrawApp
 import org.getscol.gscol.feature.application.presentation.toDocumentProgressSteps
 import org.getscol.gscol.navigation.Navigator
 import org.getscol.gscol.navigation.Route
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.application_tracker
 
 
 object DocumentTheme {
@@ -103,7 +106,7 @@ fun ApplicationDetailsRoute(
     )
 
     BaseScreen(
-        title = "Application Tracker",
+        title = stringResource(Res.string.application_tracker),
         showLoader = state.isLoading,
         onBackPress = { navigator.navigateBack() }) { paddingValues ->
         ApplicationDetailsScreen(state,action)

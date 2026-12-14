@@ -32,7 +32,12 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.getscol.gscol.feature.application.presentation.application_details.DocumentTheme
 import org.getscol.gscol.feature.application.presentation.application_details.UploadState
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cancel_upload
+import scol.composeapp.generated.resources.cd_pdf_file
+import scol.composeapp.generated.resources.uploading_to_start
 
 
 private val Brand         = Color(0xFF8B3838)
@@ -113,7 +118,7 @@ fun FileUploadCard(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.PictureAsPdf,
-                        contentDescription = "PDF file",
+                        contentDescription = stringResource(Res.string.cd_pdf_file),
                         tint = IconTint,
                         modifier = Modifier.size(26.dp)
                     )
@@ -144,7 +149,7 @@ fun FileUploadCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Uploading to Start",
+                        text = stringResource(Res.string.uploading_to_start),
                         color = TextSecondary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
@@ -179,7 +184,7 @@ fun FileUploadCard(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Cancel Upload",
+                    text = stringResource(Res.string.cancel_upload),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = DocumentTheme.Primary

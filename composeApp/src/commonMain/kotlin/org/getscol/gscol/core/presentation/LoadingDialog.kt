@@ -32,12 +32,15 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.getscol.gscol.theme.appColors
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.please_wait
 
 private val Brand = Color(0xFF8B3838)
 
 @Composable
 fun LoadingDialog(
-    message: String = "Please wait",
+    message: String = stringResource(Res.string.please_wait),
     onDismissRequest: () -> Unit = {}
 ) {
     Dialog(

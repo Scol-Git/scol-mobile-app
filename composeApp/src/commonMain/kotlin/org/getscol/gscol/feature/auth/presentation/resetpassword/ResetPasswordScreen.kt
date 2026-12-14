@@ -40,9 +40,13 @@ import org.getscol.gscol.navigation.Route
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_back
 import scol.composeapp.generated.resources.enter_confirm_pass
 import scol.composeapp.generated.resources.enter_pass
 import scol.composeapp.generated.resources.enter_phone_text
+import scol.composeapp.generated.resources.reset_password
+import scol.composeapp.generated.resources.reset_password_message
+import scol.composeapp.generated.resources.submit_text
 
 @Composable
 fun ResetPasswordRoute(
@@ -89,7 +93,7 @@ fun ResetPasswordScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Reset Password",
+                        text = stringResource(Res.string.reset_password),
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = TextAlign.Left,
                         fontWeight = FontWeight.SemiBold
@@ -99,7 +103,7 @@ fun ResetPasswordScreen(
                     IconButton(onClick = { navigator.navigateAuthScreenBack(Route.SignUp) }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(Res.string.cd_back)
                         )
                     }
                 },
@@ -124,7 +128,7 @@ fun ResetPasswordScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    "Reset Password",
+                    stringResource(Res.string.reset_password),
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black
@@ -133,7 +137,7 @@ fun ResetPasswordScreen(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
-                    text = "Your identity has been verified. Set\n" + "your new password.",
+                    text = stringResource(Res.string.reset_password_message),
                     fontSize = 16.sp,
                     color = Color.Gray,
                     textAlign = TextAlign.Center
@@ -221,7 +225,7 @@ fun ResetPasswordScreen(
                         )
                     } else {
                         Text(
-                            text = "Submit",
+                            text = stringResource(Res.string.submit_text),
                             fontSize = 16.sp,
                             fontWeight = FontWeight.SemiBold
                         )

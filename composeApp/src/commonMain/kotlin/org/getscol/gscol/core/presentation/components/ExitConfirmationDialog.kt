@@ -31,6 +31,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cancel
+import scol.composeapp.generated.resources.exit_app_message
+import scol.composeapp.generated.resources.exit_app_title
+import scol.composeapp.generated.resources.yes_exit
 
 
 @Composable
@@ -76,7 +82,7 @@ fun ExitConfirmationDialog(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Exit App?",
+                    text = stringResource(Res.string.exit_app_title),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -85,7 +91,7 @@ fun ExitConfirmationDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Are you sure you want to exit SCOL? Your progress has been saved.",
+                    text = stringResource(Res.string.exit_app_message),
                     fontSize = 13.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -106,7 +112,7 @@ fun ExitConfirmationDialog(
                         contentColor = Color.White
                     )
                 ) {
-                    Text(text = "Yes, Exit", fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    Text(text = stringResource(Res.string.yes_exit), fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -123,7 +129,7 @@ fun ExitConfirmationDialog(
                         contentColor = scolRed
                     )
                 ) {
-                    Text(text = "Cancel", fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    Text(text = stringResource(Res.string.cancel), fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 }
             }
         }

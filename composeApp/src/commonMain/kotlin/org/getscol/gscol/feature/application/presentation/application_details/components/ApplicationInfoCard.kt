@@ -21,6 +21,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.feature.application.presentation.application_details.DocumentTheme
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.application_id
+import scol.composeapp.generated.resources.intake
+import scol.composeapp.generated.resources.program
 
 
 @Composable
@@ -41,11 +46,11 @@ fun ApplicationInfoCard(
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
 
-            ApplicationInfoRow(label = "Intake", value = intake, labelColor = Color(0xFF888888))
+            ApplicationInfoRow(label = stringResource(Res.string.intake), value = intake, labelColor = Color(0xFF888888))
             HorizontalDivider(color = Color(0xFFEEEEEE), thickness = 1.dp)
-            ApplicationInfoRow(label = "Program", value = program, labelColor = Color(0xFF888888))
+            ApplicationInfoRow(label = stringResource(Res.string.program), value = program, labelColor = Color(0xFF888888))
             HorizontalDivider(color = Color(0xFFEEEEEE), thickness = 1.dp)
-            ApplicationInfoRow(label = "Application ID", value = applicationId, labelColor = DocumentTheme.Primary)
+            ApplicationInfoRow(label = stringResource(Res.string.application_id), value = applicationId, labelColor = DocumentTheme.Primary)
         }
     }
 }

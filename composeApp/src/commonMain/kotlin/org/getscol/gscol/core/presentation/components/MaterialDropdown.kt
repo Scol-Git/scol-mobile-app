@@ -22,6 +22,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.getscol.gscol.feature.academic_form.presentation.DropDownUiModel
+import org.jetbrains.compose.resources.stringResource
+import scol.composeapp.generated.resources.Res
+import scol.composeapp.generated.resources.cd_dropdown
 
 
 @Composable
@@ -64,7 +67,7 @@ fun MaterialDropdown(
                 )
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
-                    contentDescription = "Dropdown",
+                    contentDescription = stringResource(Res.string.cd_dropdown),
                     tint = Color.Gray
                 )
             }

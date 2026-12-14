@@ -35,5 +35,4 @@
 -keep class okhttp3.** { *; }
 
 # ─── Your app classes ────────────────────────────────────────────────────────
--keep class org.getscol.gscol.** { *; }
--keep class com.getscol.gscol.** { *; }
+-keep class com.getscol.** { *; }

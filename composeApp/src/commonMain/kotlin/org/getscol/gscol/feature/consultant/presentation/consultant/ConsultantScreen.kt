@@ -70,7 +70,6 @@ fun ConsultantScreen(
         title = stringResource(Res.string.consultations),
         isTopLevelScreen = true,
         showBackButton = false,
-        showLoader = state.isLoading,
         bgColorContent = colors.customSurface,
     ) {
 

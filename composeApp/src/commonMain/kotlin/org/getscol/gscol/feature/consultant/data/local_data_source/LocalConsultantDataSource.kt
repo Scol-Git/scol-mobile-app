@@ -1,6 +1,5 @@
 package org.getscol.gscol.feature.consultant.data.local_data_source
 
-import kotlinx.coroutines.delay
 import org.getscol.gscol.feature.consultant.domain.model.Certification
 import org.getscol.gscol.feature.consultant.domain.model.ConsultantModel
 import org.getscol.gscol.feature.consultant.domain.model.OfficeHours
@@ -85,15 +84,11 @@ object LocalConsultantDataSource {
 
     /** Mimics GET /consultants */
     suspend fun getConsultants(): List<ConsultantModel> {
-        //Simulate network delay
-        delay(500)
         return consultants
     }
 
     /** Mimics GET /consultants/{id} */
     suspend fun getConsultantById(id: String): ConsultantModel? {
-        //Simulate network delay
-        delay(500)
         return consultants.find { it.id == id }
     }
 }

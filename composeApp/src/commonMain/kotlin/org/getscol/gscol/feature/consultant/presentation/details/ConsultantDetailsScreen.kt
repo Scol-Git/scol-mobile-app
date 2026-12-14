@@ -146,7 +146,6 @@ fun ConsultantDetailsScreen(
         title = stringResource(Res.string.consultant_profile),
         bgColorContent = colors.customSurface,
         onBackPress = onBack,
-        showLoader = state.isLoading,
     ) {
         if (state.consultant == null) return@BaseScreen
 

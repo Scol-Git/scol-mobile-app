@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "artifactType": {
+    "type": "APK",
+    "kind": "Directory"
+  },
+  "applicationId": "org.getscol.gscol.qa",
+  "variantName": "devRelease",
+  "elements": [
+    {
+      "type": "SINGLE",
+      "filters": [],
+      "attributes": [],
+      "versionCode": 10004,
+      "versionName": "0.10.4-qa",
+      "outputFile": "scol-dev-release-0.10.4-qa-10004.apk"
+    }
+  ],
+  "elementType": "File",
+  "baselineProfiles": [
+    {
+      "minApi": 28,
+      "maxApi": 30,
+      "baselineProfiles": [
+        "baselineProfiles/1/scol-dev-release-0.10.4-qa-10004.dm"
+      ]
+    },
+    {
+      "minApi": 31,
+      "maxApi": 2147483647,
+      "baselineProfiles": [
+        "baselineProfiles/0/scol-dev-release-0.10.4-qa-10004.dm"
+      ]
+    }
+  ],
+  "minSdkVersionForDexing": 24
+}

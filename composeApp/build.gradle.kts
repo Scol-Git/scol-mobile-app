@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
 val major = 0   // 1 to 99 ~ for big redesigns or breaking changes
-val minor = 9   // 0 to 99 ~ for new features
+val minor = 10   // 0 to 99 ~ for new features
 val hotfix = 4  // 0 to 99 ~ for bug fixes only
 
 fun generateVersionCode(): Int {

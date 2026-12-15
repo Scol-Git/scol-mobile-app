@@ -130,7 +130,7 @@ kotlin {
 }
 
 android {
-    namespace = "org.getscol.gscol"
+    namespace = "com.getscol"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     applicationVariants.all {
@@ -216,7 +216,7 @@ dependencies {
 }
 
 buildkonfig {
-    packageName = "com.getscol.gscol"
+    packageName = "com.getscol"
 
     defaultConfigs {
         // detect which flavor is being built from task name

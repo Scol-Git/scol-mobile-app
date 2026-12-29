@@ -2,9 +2,9 @@ import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
-val major = 0   // 1 to 99 ~ for big redesigns or breaking changes
-val minor = 10   // 0 to 99 ~ for new features
-val hotfix = 4  // 0 to 99 ~ for bug fixes only
+val major = 1   // 1 to 99 ~ for big redesigns or breaking changes
+val minor = 0   // 0 to 99 ~ for new features
+val hotfix = 1  // 0 to 99 ~ for bug fixes only
 
 fun generateVersionCode(): Int {
     val versionCode = major * 100000 + minor * 1000 + hotfix
@@ -151,7 +151,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.getscol.gscol"
+        applicationId = "com.getscol"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = generateVersionCode()
@@ -247,8 +247,7 @@ buildkonfig {
 
 //for chucker dependency control via substitute
 val xcodeRelease = System.getenv("CONFIGURATION") == "Release"
-
-configurations.matching { xcodeRelease /*|| it.name.contains("Release")*/ }.configureEach {
+configurations.matching { xcodeRelease || it.name.contains("Release") }.configureEach {
     resolutionStrategy.dependencySubstitution {
         substitute(module("org.getscol:shared"))
             .using(module("org.getscol:shared-no-op:1.0.6"))

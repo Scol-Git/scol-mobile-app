@@ -143,3 +143,4 @@ temp/
 /composeApp/prod/release/output-metadata.json
 /composeApp/prod/release/baselineProfiles/0/scol-prod-release-0.9.2-9002.dm
 /composeApp/prod/release/baselineProfiles/1/scol-prod-release-0.9.2-9002.dm
+/playstore-assets/
